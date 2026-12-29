@@ -7,7 +7,7 @@ Read this when a task starts. It's how we usually work, not a law: if you see a 
 3. One task, one code thread, one worktree. At most three code threads at once. Change only what the task asks; other ideas go on the board.
 4. We build for about 100 brands in different countries. Differences go into settings, metafields or metaobjects, not into code for one brand.
 5. QA (roles/thread-qa.md) tests what the change can reach, on a typical brand and the one that differs most. Languages, tax and checkout only if the change touches them. Problems go back to the code thread.
-6. Then the development coordinator shows me what changed, screenshots, what wasn't tested and the pull request text. I review and merge.
+6. Then the development coordinator shows me what changed, screenshots, the preview link of the dev theme, what wasn't tested and the pull request text. I review and merge.
 7. Coordinators send each other one message to hand over a task and one with the result. If it needs more back and forth, bring it to me.
 
 ## Costs
@@ -26,7 +26,8 @@ Read this when a task starts. It's how we usually work, not a law: if you see a 
 - What waits for me goes on the board under "Waiting for me", not in the name.
 
 ## Browser
+- Theme work: the thread runs `shopify theme dev -s <store>` from its worktree; that makes its dev theme. Always share its preview link with me so I can check (asked 2026-12-29).
 - Playwright: one server (`npx @playwright/mcp@latest --port 8931`), connected for every chat. It runs as a login item (~/Library/LaunchAgents/com.hub.playwright-mcp.plist): starts at login, restarts if it drops, log in ~/Library/Logs/playwright-mcp.log. Mykhailo runs it by hand in a terminal; we automated it so a Mac restart doesn't need me (2026-12-29). It runs headless (--headless, asked 2026-12-29: the window kept popping up in front of me); show me screenshots when I need to see it. Still one browser for all, so only one thread drives it at a time. Follow the repo's CLAUDE.md browser rules. Horizon's Gate L (speed) and Gate V (visual) run through it.
-- Before a thread that needs the browser, check the server answers (`lsof -iTCP:8931 -sTCP:LISTEN`). If not, read the log and tell me; don't start a second copy. If node changes version (nvm), the path in the login item must change too.
+- Before a thread that needs the browser, check the server answers (`curl -s -o /dev/null -w '%{http_code}' http://localhost:8931/mcp` gives 400; lsof is blocked in the app). If not, read the log and tell me; don't start a second copy. If node changes version (nvm), the path in the login item must change too.
 - Chrome DevTools: for real Lighthouse runs, when we compare with someone else's numbers. Needs Chrome open with remote debugging on.
 - `claude` commands (mcp add, plugins) don't run inside the app: give them to me for Terminal.

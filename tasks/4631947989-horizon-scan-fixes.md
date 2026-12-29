@@ -30,3 +30,17 @@ Source: Wrike 4631947989 "Misc Horizon bugs from Alex", created by Hy on 2026-12
 **Notes that apply:** horizon.md (repo rules, /migration-gate, Core Rules: no !important), theme-code-and-translations.md (Performance and CLS lessons: head order is load-bearing, measure CLS after any head or CSS change), branching-deploys-releases.md.
 
 ## Plan, status, result (development coordinator)
+
+### Item 10 plan (2026-12-29, waiting for Dmytro's go)
+What the code shows (local main 9f32cf0, 21 Dec; GitHub fetch blocked here, Dmytro pulls):
+- component-card-product-slider.css and component-net-monthly-pricing.css are linked inside the card and NMP snippets, so once per card. NMP renders from about 20 places, the cart drawer carousels and cart lines among them.
+- custom-head-styles.liquid loads ac-modal.min.css render-blocking on every page, plus ac-modal-custom, component-apple-care-modal and fontawesome.min.css deferred. The store locator CSS (two files) is render-blocking whenever settings.enable_my_store_locator is on, and the header uses the locator, so it's on every page.
+
+Steps, one code thread, worktree off main:
+0. Baseline: `shopify theme dev -s <APPStaging Demo>` makes the dev theme; share its preview link. Real Lighthouse mobile, median of 3, preview bar off, on home, collection, product and cart (Chrome DevTools MCP, else Dmytro runs it in Terminal), plus Gate L. The staging store has apps, so compare our before/after, not Alex's scores.
+1. PR A, bugfix/4631947989-card-styles-once: move the two card stylesheet links out of the per-card snippets into the sections and snippets that render the cards, so each page links each one once. No CSS change.
+2. PR B, bugfix/4631947989-lazy-global-css: AppleCare modal CSS only on templates that can show AppleCare (product, cart) or loaded on open. Store locator CSS non-blocking, with no layout shift in the header. Font Awesome stays as it is (deferred already, 38 files use it); the gain is too small for the risk.
+3. After each PR: Lighthouse + Gate L again, CLS at 375 / 768 / 1440, the full /migration-gate.
+4. custom-style.css: a short proposal for Hy (size, unused share per template from Gate L coverage, how to split it). No code.
+
+Cart: PR A changes only where stylesheets are linked on the cart page and drawer, not cart logic. QA opens the cart drawer, cart page, NMP modal, AppleCare modal and store locator drawer on a typical brand and the one that differs most.
