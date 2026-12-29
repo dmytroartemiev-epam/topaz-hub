@@ -60,3 +60,5 @@ Done on branch board/visual-progress, 2 commits (f235af9, 66d0071). Only .claude
 - Done steps are hidden until you click, to keep cards short.
 
 **What's left.** For Dmytro: nothing. For D: merge the branch and restart the board server.
+
+**Update after D's feedback (3 commits now, last fc724b2).** A closed card now shows all the short step labels with their icons, including the done ones. On hover, each step shows its detail (the part after " — ") and the title row shows the why text, as tooltips, so nothing moves. One click still opens everything. after-dark.png has been retaken.
