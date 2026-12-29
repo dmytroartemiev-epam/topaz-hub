@@ -17,3 +17,4 @@ Notes from raw/ (kt-sorting, 2026-12-29). Tags: [H] handbook, [Plan] KT plan, [S
 - liftforward: financing partner SDK (confidential, not in git).
 - ccd2: EU disclosure rule.
 - npi, npi-steps: NPI day, steps 1-26.
+- test-setup: Safari on iPhone testing, what works.
