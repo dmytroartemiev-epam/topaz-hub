@@ -14,7 +14,13 @@ const icon = (() => { try { return `<link rel="icon" type="image/png" href="data
 export const stamp = () => BOARDS.map((f) => { try { return statSync(join(hub, f)).mtimeMs; } catch { return 0; } }).join("-");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+// Plain links in the text become links; every link on the page opens in a new tab.
+const link = (html) => html.replace(/https?:\/\/(?:(?!&quot;|&lt;|&gt;)[^\s<])+/g, (u) => {
+  const tail = u.match(/(?:[.,;:!?)]|&#39;)+$/)?.[0] ?? "";
+  if (tail) u = u.slice(0, -tail.length);
+  return `<a href="${u}" target="_blank" rel="noopener">${u}</a>${tail}`;
+});
+const inline = (s) => link(esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"));
 const CHECK = /^\s*- \[( |x|X|-)\] (.*)$/; // [ ] open, [x] done, [-] skipped
 
 // A running task in the board format (sop/preferences.md): a paragraph that starts with **title**, then
@@ -199,6 +205,7 @@ button.skip:hover { opacity: 1; color: var(--fg); } li.skipped button.skip { opa
 .done { color: var(--dim); font-size: 13px; }
 article + article { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; }
 code { font: 12px ui-monospace, Menlo, monospace; }
+a { color: var(--run); text-decoration-color: color-mix(in srgb, var(--run) 40%, transparent); word-break: break-all; } a.btn { word-break: normal; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0 10px; }
 .card summary { list-style: none; cursor: pointer; } .card summary::-webkit-details-marker { display: none; }
 .card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; } .card h3 { font-size: 15px; margin: 0; flex: 1; min-width: 40%; }
