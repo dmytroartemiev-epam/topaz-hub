@@ -104,7 +104,7 @@ Sorted from the KT files on 2026-12-29.
 - Playwright MCP runs as a login item on port 8931, headless (see sop/workflow.md, Browser). Horizon's render-backed gates need it: Gate L (web vitals via Playwright + CDP, `.claude/scripts/lib/cwv-*`) and Gate V call `browser_run_code_unsafe`. The Chrome DevTools tools we have are different and don't replace it [checked in topa-app-horizon CLAUDE.md and .claude/, 2026-12-29].
 - VS Code shows the threads' worktrees under Source Control > Repositories when the main repo is open, with git.repositoryScanMaxDepth 4 and git.detectWorktrees on [checked 2026-12-29].
 - The Chrome browser tools need Chrome open with remote debugging allowed (chrome://inspect/#remote-debugging) [checked 2026-12-29].
-- Shopify Dev MCP (`npx -y @shopify/dev-mcp@latest`, npm 1.19.8): docs and API schema search, GraphQL/Liquid/theme validation, no store access. Published builds send tool inputs and results to shopify.dev; opt out with an empty ~/.config/shopify-ai-toolkit/opt-out. Shopify also offers an "AI Toolkit" plugin [npm readme, 2026-12-29].
+- Shopify Dev MCP (`npx -y @shopify/dev-mcp@latest`, npm 1.19.8): docs and API schema search, GraphQL/Liquid/theme validation, no store access. Published builds send tool inputs and results to shopify.dev; opt out with an empty ~/.config/shopify-ai-toolkit/opt-out (made 2026-12-29) or OPT_OUT_INSTRUMENTATION=true. Shopify also offers an "AI Toolkit" plugin [npm readme, 2026-12-29].
 
 ## Where sources disagree
 - MCP endpoint: the plan says add `http://localhost:8931/mcp` in each repo [Plan 3]; the handbook says Horizon uses `/sse` [H8].
