@@ -1,7 +1,8 @@
 # Project board
 ## Running
-- Tools · Meeting transcript recorder: with the development coordinator (tasks/meeting-recorder.md).
+- Tools · Meeting transcript recorder: plan ready, waits for my go (tasks/meeting-recorder.md).
 ## Waiting for me
+- [ ] Go for the meeting recorder plan (about $5-10; tasks/meeting-recorder.md). Tell the development coordinator.
 - [ ] Dashboard > Domains: allow appstaging-demo.myshopify.com. Blocks the item 10 baseline.
 - [ ] Chrome: chrome://inspect/#remote-debugging, allow remote debugging.
 - [ ] Decide: Shopify Dev MCP (needs shopify.dev allowed, telemetry off)?
