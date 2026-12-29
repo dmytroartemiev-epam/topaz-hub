@@ -13,11 +13,12 @@
 
 **Tools · Meeting recorder** — menu bar app, records with consent, transcribes on this Mac into raw/meetings. Thread Medium, hub-1e.
 - ✓ App built — whisper.cpp and model installed
-- ✓ Mic test passed — Ukrainian almost word for word; freeze fixed
-- ✓ Echo test passed — short-echo leak fixed; 0 network sockets while recording and transcribing
-- → Wrap-up ~30 min — how-to, merge note
-- · Your Wi-Fi-off check — when no other chat needs the network
-- · QA
+- ✓ Mic test passed — Ukrainian almost word for word
+- ✓ Echo test passed — 0 network sockets; how-to and merge note written
+- → Device-switch fix ~30 min — keep "Others" when you switch to AirPods mid-call
+- · QA ~1 h — fresh thread
+- · Your checks — Wi-Fi off once; tccutil reset before the first real meeting (README)
+- · Your merge
 
 ## Waiting for me
 - [ ] Board cards: OK to merge board/visual-progress into hub and restart the board server
