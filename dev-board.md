@@ -17,6 +17,7 @@
 - ✓ Live mic test: Ukrainian almost word for word; freeze after Start fixed
 - → Now: echo test with speakers, Wi-Fi-off check. ~30 min (guess)
 - · How-to, delete test transcripts (your OK), merge note for me, then QA
+- **Board · Visual task progress** (thread Medium): the boards page shows each running task as a card with a progress bar and a step timeline. → Now: building. ~1 h (guess)
 ## Waiting for me
 - [ ] Meeting recorder: OK to delete the test transcripts in raw/meetings/daily
 ## Next
