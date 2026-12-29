@@ -6,8 +6,9 @@
 - ✓ PR B coded — store locator drawer CSS off the first paint, 12 KB
 - ✓ Baseline measured — Gate L on main, 4 pages × 3 widths
 - ✓ Fixes measured — Gate L on PR A + B; 16 screenshots, no visible change
-- → Your Lighthouse run ~20 min — command in chat, visible Chrome
-- · QA ~1–2 h — I check the PRs, then a fresh QA thread on 2 brands
+- ✓ Committed — PR A 4a51cd8, PR B 8b19657, local; Gate 4b hand-checked
+- → QA ~1–2 h — fresh QA thread running
+- → Your Lighthouse run ~20 min — command on the list below, visible Chrome
 - · Your review — before/after, screenshots, PR texts; you merge
 - Risk: Volodymyr's branch — touches 2 of the same files; whoever merges second rebases
 
