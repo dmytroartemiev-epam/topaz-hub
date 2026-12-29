@@ -17,7 +17,7 @@
 - When answers come back: fix the notes where sources disagree.
 - If we keep hitting the quota: test a local model for transcript summaries (knowledge/dev-setup-and-ai-tooling, Quotas).
 ## Done
-- 2026-12-29: demo store allowed, Chrome remote debugging on, Shopify Dev MCP item ticked (decision not written down yet); EPAM IT question on Outlook/Teams skipped.
+- 2026-12-29: demo store allowed, Chrome remote debugging on, Shopify Dev MCP installed (telemetry off, connected); EPAM IT question on Outlook/Teams skipped.
 - 2026-12-29: rules: 400k tokens per chat for everyone; P and D names; meeting notes must explain, not list.
 - 2026-12-29: login items: Playwright (headless) and the boards page start at login and restart themselves; boards tab has the Claude icon.
 - 2026-12-29: item 10 and the meeting recorder handed to D.
