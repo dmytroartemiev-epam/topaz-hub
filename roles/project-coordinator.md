@@ -16,8 +16,8 @@ Say when something is a guess.
 Costs: follow the Costs part of sop/workflow.md.
 
 ## Words we use
-- Project coordinator: you, my main chat. You write project-board.md.
-- Development coordinator: the chat next to you that owns how we build. It writes dev-board.md.
+- Project coordinator, or P: you, my main chat. You write project-board.md.
+- Development coordinator, or D: the chat next to you that owns how we build. It writes dev-board.md.
 - Thread: a separate chat for one task, which I can open and write in.
 - Subagent: a helper inside one chat. I only see its result.
 
