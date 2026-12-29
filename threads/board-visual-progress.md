@@ -14,3 +14,10 @@ Good result:
 - Works for both boards, light and dark, no layout jump when the page refreshes; anything not in the new format renders as before.
 - Screenshot of the page before and after in the result (Playwright is shared: close the browser when done).
 - No new dependencies. Commit only your files on your branch; D merges into hub.
+
+## Dmytro's choices (interview, 2026-12-29)
+- Shape: a card per task with a progress bar on top and the steps listed vertically: done green dot, now a highlighted ring with bold label and estimate pill, next grey hollow dot. (He picked this over a horizontal stepper and kanban.)
+- Without clicking, per task: progress, current step + time left, a red "waiting on you" badge with what he must do, preview button, risk badge, and the deadline when one is known. Everything else (why text, step details after " — ") on click.
+- Top of the page: a summary strip for all tasks: tasks running, how many wait on him, rough finish, threads used of 3.
+- Board .md conventions for this: "Deadline: <date>" in the title paragraph; a step that waits on him starts its label with "Your" (or the task has a "- [ ]" item in Waiting for me that names the task's title).
+- Short labels, readable in 3 seconds; long text is a long read for him.
