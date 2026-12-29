@@ -21,7 +21,7 @@ Good result:
 - Freeze after Start found and fixed (commit df298b7): picking a chosen mic sent AVAudioEngineConfigurationChange, the handler rebuilt the engine on the main thread (picks the device again -> new change -> loop) while the engine thread waited on main: deadlock. Now handled off main, debounced 0.5 s, same engine restarted for a chosen mic.
 - After the fix + tccutil reset: AT2040USB records (peaks 0.001-0.019, no zeros). So the zeros were the stale TCC grant after ad-hoc rebuilds.
 - Transcript 2026-12-29-1804-test.md: Me (uk), near word for word ("завчора", "в Твічі" for "двічі" are the only errors). 1803-test.md: short "проверка раз два" detected as ru (fine for a Russian phrase).
-- Open: the 1804 transcript ends after "на телефоні"; the rest of the text and an English line are missing. Either the recording was stopped early, or the last seconds are lost at Stop. Asked Dmytro.
+- The 1804 transcript ends after "на телефоні" because Dmytro stopped reading there (no English line was spoken): nothing lost at Stop. Live mic test passed.
 - Others silent in both: expected, nothing was playing.
 - New test transcripts to delete with Dmytro's ok: 1801-recovered, 1803-test, 1804-test (plus 1706, 1749, 1752).
 
