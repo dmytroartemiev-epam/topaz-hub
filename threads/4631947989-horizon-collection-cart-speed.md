@@ -93,6 +93,7 @@ Collection, search, home sliders, the conversion module and the cart (page and d
 Measured on APPStaging Demo (dev theme vs main, Playwright, 4x CPU, median of 3): stylesheet links home 105 → 59, collection 87 → 43, PDP 81 → 72, cart 59 → 36; TBT lower on all 4 pages at 375/768/1440 (with PR B: home 971 → 560 ms at 375); CLS unchanged. Computed styles of every element identical to main on collection (pages 1-2), cart page, cart after removing a line, open drawer, PDP.
 Checks: theme check equal to main; check.sh clean except 2 tests that fail only in a worktree.
 QA after push: collection page 2 and filters, cart line removal, cart drawer add/remove, conversion module on cart.
+Not yet run: the Gate 4b ledger re-scan (rescan.sh). Its input, the topa-app ledger "DEFECTS_LEDGER 10 3 1.md", wasn't available. I checked the frozen-baseline rows in the changed files by hand and they're unchanged. Someone who has the file should run it before the merge. Already over "good" on main and no worse here: home TBT, PDP 1440 TBT, collection 768 CLS.
 
 ### PR B · bugfix/4631947989-lazy-global-css → main
 Title: fix: defer the store locator drawer styles outside the stores page
@@ -101,6 +102,7 @@ component-my-store-locator.css (25.4 KB) was render-blocking on every page when 
 Measured: blocking CSS 5.1 → 3.6 KB gzip; the deferred sheet arrives before first paint at 4x CPU; computed styles identical to main on header with open popover, open drawer and stores page at 375/768/1440; CLS unchanged.
 Checks: theme check equal to main; 6 store locator tests read both files.
 QA after push: header store button and popover, open the drawer right after load, search a store, stores page.
+Not yet run: the Gate 4b ledger re-scan (rescan.sh). Its input, the topa-app ledger "DEFECTS_LEDGER 10 3 1.md", wasn't available. I checked the frozen-baseline rows in the changed files by hand and they're unchanged. Someone who has the file should run it before the merge. Already over "good" on main and no worse here: home TBT, PDP 1440 TBT, collection 768 CLS.
 
 ## custom-style.css proposal for Hy (no code)
 - Size: 222 KB source (196 KB without comments), served minified 152 KB, render-blocking on every page; 10,166 lines, 380 !important, 46 @media.
@@ -113,4 +115,4 @@ QA after push: header store button and popover, open the drawer right after load
 What came out: two branches, code staged, gate run done. PR A links each card sheet once per list (links per page roughly halved, TBT lower everywhere); PR B moves 12.4 KB of store locator drawer CSS out of the blocking path. No visual change: computed styles equal to main on every tested surface at 375/768/1440, CLS equal.
 Pages measured (all on appstaging-demo, `?preview_theme_id=<id>&pb=0`, main 191290048697 vs dev 191288377529): `/`, `/collections/iphone-accessories`, `/products/14-inch-macbook-pro-m4-mw2u3ll-a`, `/cart` with that MacBook Pro (variant 45385609412793) + AirTag (45385652306105), `/pages/store-locator`. Numbers: see Handoff "Static counts" and "Browser measurements", and the gate section above.
 Preview (A+B combined): https://appstaging-demo.myshopify.com?preview_theme_id=191288377529
-Still open: (1) the call on the gate SKIPs, then the two commits; (2) Lighthouse: Dmytro's run hasn't produced t46/lh/summary.json yet; (3) clean-up after that: delete theme 191290048697, the baseline-main and measure-ab worktrees, the preview cart.
+Committed (Dmytro OK'd it 2026-12-29 with the SKIPs noted in the PR texts): PR A 4a51cd8, PR B 8b19657, both on 9f32cf0, not pushed. Still open: (1) push and open the PRs (Dmytro); (2) Lighthouse: Dmytro's run hasn't produced t46/lh/summary.json yet; (3) clean-up after that: delete theme 191290048697, the baseline-main and measure-ab worktrees, the preview cart.
