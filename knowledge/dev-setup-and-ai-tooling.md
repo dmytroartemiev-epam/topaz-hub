@@ -75,6 +75,7 @@ Sorted from the KT files on 2026-12-29.
 - When the personal quota is gone, Claude retries the API about ten times and stops. Wait for that, then start Claude with the project token in a new terminal and `resume` the session. Resuming earlier lost the last updates for Mykhailo [H8] [S3 1:21:42] [S3 1:23:48] [Plan S15].
 - Mykhailo's project token dies with his account; Dmytro needs his own from Hy. On 22 Dec Dmytro's meter showed only the $100 personal quota [S3 1:23:14] [S3 1:23:48].
 - In about 90% of cases the personal quota is enough; Mykhailo hit it often only during the AOP rush [S3 1:21:42] [S3 1:29:16].
+- A board update costs about $0.08-0.10 at list price (mostly resending the chat from cache); about $2 on a busy day. Kept as is for now; batching would cut it to about a third [estimated from P's usage log, 2026-12-29].
 - Local models (Ollama/LM Studio on the M5 Pro, 48 GB): not now. Consider them only if we keep hitting the quota, starting with summarizing meeting transcripts before Claude reads them; code and plans stay on Claude. Installing them may need EPAM's OK [decided with Dmytro, 2026-12-29].
 
 ## Playwright MCP set-up
