@@ -48,7 +48,7 @@ const span = ([lo, hi]) => {
 const label = (t) => { const i = t.indexOf(" — "); return (i < 0 ? t : t.slice(0, i)).replace(ESTIMATE, "").trim(); };
 const short = (t, n = 48) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
 
-// One card. Without a click: progress, the current step and time left, a red badge when it waits on me,
+// One card. Without a click: progress, the short step labels and time left, a red badge when it waits on me,
 // the deadline, a risk badge and the preview button. The why, meta, step details and risk text open on a click.
 function card(c, ctx) {
   const m = c.head.match(/^\*\*(.+?)\*\*\s*(.*)$/);
@@ -65,7 +65,6 @@ function card(c, ctx) {
   const title = m[1], key = title.split(" · ").pop().toLowerCase();
   const done = c.steps.filter((s) => s.kind === "done").length, now = c.steps.filter((s) => s.kind === "now").length;
   const all = c.steps.length, pct = (n) => (all ? (100 * n) / all : 0).toFixed(1);
-  const current = c.steps.find((s) => s.kind === "now") ?? c.steps.find((s) => s.kind === "next");
   const left = c.steps.filter((s) => s.kind !== "done").map((s) => hours(s.text)).filter(Boolean)
     .reduce((a, b) => (a ? [a[0] + b[0], a[1] + b[1]] : b), null);
   // Waits on me: an open "- [ ]" item that names the task, or a step whose label starts with "Your".
@@ -75,13 +74,13 @@ function card(c, ctx) {
   if (box) you = `<span class="badge you" title="${esc(box)}">You: ${esc(short(box.replace(new RegExp(`^.*?${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[:—-]?\\s*`, "i"), "")))}</span>`;
   else if (mine) you = `<span class="badge you${mine.kind === "now" ? "" : " later"}" title="${esc(mine.text)}">${mine.kind === "now" ? "You now" : "You next"}: ${esc(short(label(mine.text).replace(/^Your\s+/, "")))}</span>`;
   ctx.cards.push({ left, you: !!(box || (mine && mine.kind === "now")) });
-  let h = `<details class="card" data-key="${esc(title)}"><summary><div class="card-head"><h3>${inline(title)}</h3>`
+  let h = `<details class="card" data-key="${esc(title)}"><summary${why ? ` title="${esc(why.replace(/\*\*|`/g, ""))}"` : ""}><div class="card-head"><h3>${inline(title)}</h3>`
     + (deadline ? `<span class="badge due">Due ${esc(deadline)}</span>` : "") + you
     + (c.risks.length ? `<span class="badge risky" title="${esc(c.risks.join("; "))}">Risk</span>` : "")
     + (link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Preview ↗</a>` : "") + "</div>";
   if (all) h += `<div class="progress" title="${done} of ${all} steps done"><div class="bar"><i class="d" style="width:${pct(done)}%"></i><i class="n" style="width:${pct(now)}%"></i></div>`
     + `<span>${done}/${all}${left ? ` · ${span(left)} left` : ""}</span></div>`;
-  if (all) h += `<ol class="steps">${c.steps.map((s) => `<li class="${s.kind}${s === current && s.kind === "now" ? " cur" : ""}"><span>${s.kind === "now" ? '<em class="tag">Now</em> ' : ""}${step(s.text)}</span></li>`).join("")}</ol>`;
+  if (all) h += `<ol class="steps">${c.steps.map((s) => `<li class="${s.kind}"${s.text.includes(" — ") ? ` title="${esc(s.text.slice(s.text.indexOf(" — ") + 3))}"` : ""}><span>${s.kind === "now" ? '<em class="tag">Now</em> ' : ""}${step(s.text)}</span></li>`).join("")}</ol>`;
   h += `</summary><div class="more">`;
   if (meta) h += `<div class="meta">${inline(meta[1])}</div>`;
   if (why) h += `<p class="why">${/^Why:/.test(rest) ? "<b>Why</b> " : ""}${pills(inline(why))}</p>`;
@@ -204,8 +203,7 @@ code { font: 12px ui-monospace, Menlo, monospace; }
 .card summary { list-style: none; cursor: pointer; } .card summary::-webkit-details-marker { display: none; }
 .card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; } .card h3 { font-size: 15px; margin: 0; flex: 1; min-width: 40%; }
 .card h3::after { content: " ▸"; color: var(--dim); font-size: 11px; font-weight: normal; } .card[open] h3::after { content: " ▾"; }
-.card:not([open]) .detail, .card:not([open]) ol.steps li.done { display: none; }
-.card:not([open]) ol.steps li.done + li:not(.done)::before { box-shadow: none; }
+.card:not([open]) .detail { display: none; }
 .more { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
 .badge { flex: none; font-size: 11px; font-weight: 600; line-height: 18px; padding: 0 7px; border-radius: 9px; white-space: nowrap; }
 .badge.you { background: var(--you); color: #fff; } .badge.you.later { background: none; color: var(--you); box-shadow: inset 0 0 0 1px var(--you); }
