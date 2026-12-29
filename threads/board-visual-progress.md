@@ -57,7 +57,6 @@ Done on branch board/visual-progress, 2 commits (f235af9, 66d0071). Only .claude
 
 - Threads are counted as cards under Running on each board.
 - Rough finish assumes the tasks run in parallel.
-- Done steps are hidden until you click, to keep cards short.
 
 **What's left.** For Dmytro: nothing. For D: merge the branch and restart the board server.
 
