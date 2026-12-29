@@ -34,35 +34,77 @@ const step = (t) => {
   return i < 0 ? pills(inline(t)) : `<b>${pills(inline(t.slice(0, i)))}</b> <span class="detail">— ${pills(inline(t.slice(i + 3)))}</span>`;
 };
 
-function card(c) {
+// Hours in an estimate like "~1–2 h" or "~30 min", as [low, high]; null when there is none.
+const hours = (t) => {
+  const m = t.replace(/<[^>]*>/g, "").match(/~\s?([\d.,]+)(?:\s?[–-]\s?([\d.,]+))?\s?(h|hours?|min|mins|days?)\b/);
+  if (!m) return null;
+  const k = /^m/.test(m[3]) ? 1 / 60 : /^d/.test(m[3]) ? 8 : 1, n = (x) => parseFloat(x.replace(",", ".")) * k;
+  return [n(m[1]), n(m[2] ?? m[1])];
+};
+const span = ([lo, hi]) => {
+  const f = (x) => (x < 1 ? `${Math.round(x * 60)} min` : `${Math.round(x * 2) / 2} h`);
+  return lo === hi || f(lo) === f(hi) ? `~${f(hi)}` : hi < 1 ? `~${Math.round(lo * 60)}–${f(hi)}` : `~${Math.round(lo * 2) / 2}–${f(hi)}`;
+};
+const label = (t) => { const i = t.indexOf(" — "); return (i < 0 ? t : t.slice(0, i)).replace(ESTIMATE, "").trim(); };
+const short = (t, n = 48) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
+
+// One card. Without a click: progress, the current step and time left, a red badge when it waits on me,
+// the deadline, a risk badge and the preview button. The why, meta, step details and risk text open on a click.
+function card(c, ctx) {
   const m = c.head.match(/^\*\*(.+?)\*\*\s*(.*)$/);
-  let rest = m[2], link = "";
+  let rest = m[2], link = "", deadline = "";
   // The preview link: after "Preview:", or a bare link at the end of the paragraph. Other links stay in the text.
   const take = (re) => { const m = rest.match(re); if (!m) return false; link = m[1]; rest = rest.replace(m[0], " "); return true; };
   take(/Preview:\s*(https?:\/\/[^\s)]+?)[.,;]?(?=[\s)]|$)/) || take(/(?:^|\s)(https?:\/\/[^\s)]+?)[.,;]?\s*$/);
+  rest = rest.replace(/Deadline:\s*([^.;,)]+)[.;,]?/i, (_, d) => { deadline = d.trim(); return " "; });
   rest = rest.replace(/\(\s*\)/, "").replace(/\s+([.,;)])/g, "$1").replace(/\s+/g, " ").trim();
   const meta = rest.match(/^\(([^)]*)\)[.:]?\s*/);
   if (meta) rest = rest.slice(meta[0].length);
   rest = rest.replace(/^[—–-]\s*/, "");
   const why = rest.replace(/^Why:\s*/, "");
+  const title = m[1], key = title.split(" · ").pop().toLowerCase();
   const done = c.steps.filter((s) => s.kind === "done").length, now = c.steps.filter((s) => s.kind === "now").length;
   const all = c.steps.length, pct = (n) => (all ? (100 * n) / all : 0).toFixed(1);
-  let h = `<div class="card"><div class="card-head"><h3>${inline(m[1])}</h3>`
+  const current = c.steps.find((s) => s.kind === "now") ?? c.steps.find((s) => s.kind === "next");
+  const left = c.steps.filter((s) => s.kind !== "done").map((s) => hours(s.text)).filter(Boolean)
+    .reduce((a, b) => (a ? [a[0] + b[0], a[1] + b[1]] : b), null);
+  // Waits on me: an open "- [ ]" item that names the task, or a step whose label starts with "Your".
+  const box = ctx.open.find((t) => key.length > 3 && t.toLowerCase().includes(key));
+  const mine = c.steps.find((s) => s.kind !== "done" && /^Your\b/.test(s.text));
+  let you = "";
+  if (box) you = `<span class="badge you" title="${esc(box)}">You: ${esc(short(box.replace(new RegExp(`^.*?${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[:—-]?\\s*`, "i"), "")))}</span>`;
+  else if (mine) you = `<span class="badge you${mine.kind === "now" ? "" : " later"}" title="${esc(mine.text)}">${mine.kind === "now" ? "You now" : "You next"}: ${esc(short(label(mine.text).replace(/^Your\s+/, "")))}</span>`;
+  ctx.cards.push({ left, you: !!(box || (mine && mine.kind === "now")) });
+  let h = `<details class="card" data-key="${esc(title)}"><summary><div class="card-head"><h3>${inline(title)}</h3>`
+    + (deadline ? `<span class="badge due">Due ${esc(deadline)}</span>` : "") + you
+    + (c.risks.length ? `<span class="badge risky" title="${esc(c.risks.join("; "))}">Risk</span>` : "")
     + (link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Preview ↗</a>` : "") + "</div>";
+  if (all) h += `<div class="progress" title="${done} of ${all} steps done"><div class="bar"><i class="d" style="width:${pct(done)}%"></i><i class="n" style="width:${pct(now)}%"></i></div>`
+    + `<span>${done}/${all}${left ? ` · ${span(left)} left` : ""}</span></div>`;
+  if (all) h += `<ol class="steps">${c.steps.map((s) => `<li class="${s.kind}${s === current && s.kind === "now" ? " cur" : ""}"><span>${s.kind === "now" ? '<em class="tag">Now</em> ' : ""}${step(s.text)}</span></li>`).join("")}</ol>`;
+  h += `</summary><div class="more">`;
   if (meta) h += `<div class="meta">${inline(meta[1])}</div>`;
   if (why) h += `<p class="why">${/^Why:/.test(rest) ? "<b>Why</b> " : ""}${pills(inline(why))}</p>`;
-  if (all) h += `<div class="progress" title="${done} of ${all} steps done"><div class="bar"><i class="d" style="width:${pct(done)}%"></i><i class="n" style="width:${pct(now)}%"></i></div>`
-    + `<span>${done} of ${all} done</span></div>`;
-  if (all) h += `<ol class="steps">${c.steps.map((s) => `<li class="${s.kind}"><span>${s.kind === "now" ? '<em class="tag">Now</em> ' : ""}${step(s.text)}</span></li>`).join("")}</ol>`;
   h += c.risks.map((r) => `<div class="risk"><em class="tag">Risk</em> ${step(r)}</div>`).join("");
-  return h + "</div>";
+  return h + "</div></details>";
 }
 
-function board(file, live) {
+// Totals for the strip at the top: tasks running, how many wait on me, rough finish, threads in use.
+function strip(ctx) {
+  const waiting = ctx.cards.filter((c) => c.you).length;
+  const finish = ctx.cards.map((c) => c.left).filter(Boolean).reduce((a, b) => [Math.max(a[0], b[0]), Math.max(a[1], b[1])], [0, 0]);
+  const cell = (n, l, cls = "") => `<div class="cell${cls}"><b>${n}</b><span>${l}</span></div>`;
+  return `<div class="strip">${cell(ctx.cards.length, "running")}${cell(waiting, "wait on you", waiting ? " hot" : "")}`
+    + cell(ctx.open.length, "to tick", ctx.open.length ? " warm" : "")
+    + cell(finish[1] ? span(finish) : "–", "rough finish")
+    + ctx.threads.map(([who, n]) => cell(`${n}/3`, `${who} threads`, n > 3 ? " hot" : "")).join("") + "</div>";
+}
+
+function board(file, live, ctx) {
   let md = "";
   try { md = readFileSync(join(hub, file), "utf8"); } catch { return ""; }
-  let title = file, html = "", open = false, section = "", task = null;
-  const flush = () => { if (task) html += card(task); task = null; };
+  let title = file, html = "", open = false, section = "", task = null, running = 0;
+  const flush = () => { if (task) { html += card(task, ctx); if (/^running$/i.test(section)) running++; } task = null; };
   const close = () => { flush(); if (open) html += "</ul>"; open = false; };
   const end = () => { close(); if (section) html += "</section>"; section = ""; };
   const lines = md.split("\n");
@@ -94,6 +136,7 @@ function board(file, live) {
   });
   end();
   html = html.replace(/<h2>([^<]*)<\/h2><\/section>/g, '<h2>$1</h2><p class="none">Nothing.</p></section>');
+  ctx.threads.push([/^dev/.test(file) ? "D" : "P", running]);
   return `<article><h1>${inline(title)}</h1>${html}</article>`;
 }
 
@@ -121,15 +164,28 @@ setInterval(async () => {
 }, 2000);
 </script>`;
 
+// Open cards stay open across reloads (the page reloads when a board changes), so nothing jumps.
+const OPEN = `<script>
+const K = "board-open", o = new Set(JSON.parse(localStorage.getItem(K) || "[]"));
+document.querySelectorAll("details.card").forEach((d) => { if (o.has(d.dataset.key)) d.open = true;
+  d.addEventListener("toggle", () => { d.open ? o.add(d.dataset.key) : o.delete(d.dataset.key); localStorage.setItem(K, JSON.stringify([...o])); }); });
+document.querySelectorAll("details.card a").forEach((a) => a.addEventListener("click", (e) => e.stopPropagation()));
+</script>`;
+
 export function pageHtml(live) {
+  // Open "- [ ]" items on every board first: a card shows a red badge when one names its task.
+  const ctx = { open: [], cards: [], threads: [] };
+  for (const f of BOARDS) { try { for (const l of readFileSync(join(hub, f), "utf8").split("\n")) { const m = l.match(CHECK); if (m && m[1] === " ") ctx.open.push(m[2]); } } catch {} }
+  const boards = BOARDS.map((f) => board(f, live, ctx)).join("\n");
   const when = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
   return `<!DOCTYPE html><html><head><meta charset="utf-8">${live ? "" : '<meta http-equiv="refresh" content="10">'}
-${icon}<title>Boards</title><style>
-:root { color-scheme: light dark; --fg: #1d1d1f; --dim: #6e6e73; --line: #d2d2d7; --wait: #b25000; --run: #0a6ed1;
-  --ok: #248a3d; --card: #f5f5f7; --nowbg: #e8f1fc; --riskbg: #fff4e5; --pill: #e5e5ea; }
-@media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --dim: #98989d; --line: #3a3a3c; --wait: #ff9f0a; --run: #64a8ff;
-  --ok: #30d158; --card: #1c1c1e; --nowbg: #10263f; --riskbg: #3a2a12; --pill: #2c2c2e; } }
-body { font: 14px/1.45 -apple-system, system-ui, sans-serif; color: var(--fg); margin: 16px 18px; }
+${icon}<title>Boards</title><script>if (/[?&]light\b/.test(location.search)) document.documentElement.className = "light";</script><style>
+/* Dark by default (asked 2026-12-29); add ?light to the address for the light version. */
+:root { color-scheme: dark; --bg: #000; --fg: #f5f5f7; --dim: #98989d; --line: #3a3a3c; --wait: #ff9f0a; --run: #64a8ff;
+  --ok: #30d158; --card: #1c1c1e; --nowbg: #10263f; --riskbg: #3a2a12; --pill: #2c2c2e; --you: #ff453a; }
+:root.light { color-scheme: light; --bg: #fff; --fg: #1d1d1f; --dim: #6e6e73; --line: #d2d2d7; --wait: #b25000; --run: #0a6ed1;
+  --ok: #248a3d; --card: #f5f5f7; --nowbg: #e8f1fc; --riskbg: #fff4e5; --pill: #e5e5ea; --you: #d70015; }
+body { font: 14px/1.45 -apple-system, system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 16px 18px; }
 h1 { font-size: 17px; margin: 0 0 6px; }
 h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 14px 0 4px; }
 ul { margin: 0; padding-left: 18px; } li { margin: 3px 0; } p { margin: 4px 0; }
@@ -145,7 +201,19 @@ button.skip:hover { opacity: 1; color: var(--fg); } li.skipped button.skip { opa
 article + article { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; }
 code { font: 12px ui-monospace, Menlo, monospace; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0 10px; }
-.card-head { display: flex; align-items: flex-start; gap: 10px; } .card h3 { font-size: 15px; margin: 0; flex: 1; }
+.card summary { list-style: none; cursor: pointer; } .card summary::-webkit-details-marker { display: none; }
+.card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; } .card h3 { font-size: 15px; margin: 0; flex: 1; min-width: 40%; }
+.card h3::after { content: " ▸"; color: var(--dim); font-size: 11px; font-weight: normal; } .card[open] h3::after { content: " ▾"; }
+.card:not([open]) .detail, .card:not([open]) ol.steps li.done { display: none; }
+.card:not([open]) ol.steps li.done + li:not(.done)::before { box-shadow: none; }
+.more { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+.badge { flex: none; font-size: 11px; font-weight: 600; line-height: 18px; padding: 0 7px; border-radius: 9px; white-space: nowrap; }
+.badge.you { background: var(--you); color: #fff; } .badge.you.later { background: none; color: var(--you); box-shadow: inset 0 0 0 1px var(--you); }
+.badge.risky { background: var(--wait); color: #000; } .badge.due { background: var(--pill); color: var(--fg); }
+.strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.cell { flex: 1 1 90px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.cell b { display: block; font-size: 20px; line-height: 26px; } .cell span { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .05em; }
+.cell.hot b { color: var(--you); } .cell.warm b { color: var(--wait); }
 .btn { flex: none; font-size: 12px; text-decoration: none; color: #fff; background: var(--run); border-radius: 6px; padding: 3px 9px; }
 .meta { color: var(--dim); font-size: 12px; margin-top: 1px; } .why { margin: 6px 0 0; }
 .progress { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; font-size: 12px; color: var(--dim); }
@@ -171,9 +239,10 @@ ol.steps li.next { color: var(--dim); }
 
 footer { color: var(--dim); font-size: 11px; margin-top: 18px; }
 </style></head><body>
-${BOARDS.map((f) => board(f, live)).join("\n")}
+${strip(ctx)}
+${boards}
 <footer>Made from the .md boards, ${esc(when)}. ${live ? "Live: ticks save to the board." : "Read-only copy, reloads every 10 seconds."}</footer>
-${live ? SCRIPT : ""}</body></html>`;
+${OPEN}${live ? SCRIPT : ""}</body></html>`;
 }
 
 export function renderBoards() {
