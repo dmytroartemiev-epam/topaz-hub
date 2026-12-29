@@ -16,7 +16,7 @@ Costs: follow the Costs part of sop/workflow.md.
 3. Open it with start_thread (stardust MCP): title <name>, permission mode Auto, effort Medium; High for big plans, hard bugs, cart and checkout. The first message says: you are the code thread <name>, not a coordinator, ignore the role that loaded, read ~/hub/roles/thread.md and ~/hub/threads/<name>.md, make your worktree first, write the result there and report back with report_to_parent.
 4. Worktree: ~/hub/repos/<repo>/.claude/worktrees/<name>, on branch <name>. The thread makes it; two threads never share one.
 5. When it reports, check the change yourself against the task. Ideas outside the task go on dev-board.md, not into the code.
-6. Then open a fresh QA thread (roles/qa.md), one that didn't write the code. Send its problems back to the code thread with message_child_session, and run QA again after the fix.
+6. Then open a fresh QA thread (roles/thread-qa.md), one that didn't write the code. Send its problems back to the code thread with message_child_session, and run QA again after the fix.
 7. Then show me: what changed, screenshots, what wasn't tested, and the pull request text. I review and merge.
 
 ## Board

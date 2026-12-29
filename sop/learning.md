@@ -3,7 +3,7 @@ Read this before you change instructions (roles/, board files) or knowledge/.
 
 ## Instructions
 - Files say what is true now. Replace the old line, don't add a second one next to it. Git keeps the old text. Archive is only for whole files we stop using.
-- roles/ holds only roles. How we work goes in sop/.
+- roles/ holds only roles. How we work goes in sop/. Roles for one kind of thread are named thread-NAME.md; thread.md is for every thread.
 - Where it goes: how I like to work in sop/preferences.md, how a task runs in sop/workflow.md, what a role does in its role file. Keep my reason with the rule.
 - If it affects the other coordinator or open threads, tell them (SendMessage, message_child_session).
 - Never loosen safety rules or permissions. Suggest it and I decide.
