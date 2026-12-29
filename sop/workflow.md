@@ -24,3 +24,9 @@ Read this when a task starts. It's how we usually work, not a law: if you see a 
 - The same ticket number goes in the task file (tasks/ABC-123-cart-discount.md), the branch and the pull request title. For branches and pull requests follow the team's rules from our notes (knowledge/branching-deploys-releases.md). If the notes don't say, ask me. Branches and files keep their first name.
 - A name is set once, when the thread starts (start_thread title); no tool can rename it later. So make it clear from the start. If the goal changes completely, open a new thread.
 - What waits for me goes on the board under "Waiting for me", not in the name.
+
+## Browser
+- Playwright, the way Mykhailo works: one server in my Terminal (`npx @playwright/mcp@latest --port 8931`), connected for every chat. One visible browser for all, so only one thread drives it at a time. Follow the repo's CLAUDE.md browser rules. Horizon's Gate L (speed) and Gate V (visual) run through it.
+- Before a thread that needs the browser, check the server answers (`lsof -iTCP:8931 -sTCP:LISTEN`). If not (after a Mac restart, or it dropped), ask me to restart it; don't start it yourself.
+- Chrome DevTools: for real Lighthouse runs, when we compare with someone else's numbers. Needs Chrome open with remote debugging on.
+- `claude` commands (mcp add, plugins) don't run inside the app: give them to me for Terminal.
