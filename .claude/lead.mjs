@@ -22,8 +22,8 @@ if (process.argv[2] === "load") {
     const t = read(join(hub, f));
     return t.length > max ? `${t.slice(0, max)}\n(cut: ${f} is too long, shorten it)` : t;
   };
-  let out = part(dev ? "roles/development.md" : "roles/lead.md", 5000);
-  for (const [f, max] of [["roles/how-we-work.md", 1500], [dev ? "dev-board.md" : "board.md", 1700], ["knowledge/index.md", 1300]])
+  let out = part(dev ? "roles/development-coordinator.md" : "roles/project-coordinator.md", 5000);
+  for (const [f, max] of [["sop/preferences.md", 1500], [dev ? "dev-board.md" : "board.md", 1700], ["knowledge/index.md", 1300]])
     out += `\n\n# ~/hub/${f}\n${part(f, max) || "(nothing here yet)"}`;
   const tidied = state.tidied ?? now;
   if (now - tidied > TIDY_DAYS * 864e5) {
@@ -37,7 +37,7 @@ if (process.argv[2] === "load") {
 const input = json(read(0));
 if (input.stop_hook_active) process.exit(0);
 
-const notes = ["", "knowledge", "tasks", "roles", "threads"];
+const notes = ["", "knowledge", "tasks", "roles", "sop", "threads"];
 const newest = Math.max(0, ...notes.flatMap((d) => {
   const dir = join(hub, d);
   if (!existsSync(dir)) return [];

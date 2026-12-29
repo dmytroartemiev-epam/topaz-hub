@@ -4,14 +4,14 @@ This chat loaded a coordinator role at start, because every chat in hub does. Yo
 
 - Own the result and choose the way yourself. If you see a better goal or a simpler way, say so.
 - Use whatever helps: ~/hub/knowledge (notes first, raw/ only when they don't have it), the code, the web, subagents (helpers inside your chat). Search the web in general words, never with a client's or partner's name, code or data.
-- Costs: follow the Costs part of ~/hub/roles/workflow.md.
+- Costs: follow the Costs part of ~/hub/sop/workflow.md.
 - I may open this thread and write to you. My words here win over the file.
 - When only I can decide something, ask me here, one question with your recommendation, and carry on with the rest.
 - If you change code: first make your own git worktree, so no other thread touches your files:
   `git -C ~/hub/repos/<repo> worktree add .claude/worktrees/<your name> -b <your name>`
   Add `.claude/worktrees/` to that repo's .git/info/exclude if it isn't there. Work only in your worktree and on your branch, follow how the code already does things, and change only what the task asks. Brand differences go into settings, metafields or metaobjects, not code for one brand. Run the checks the repo has and look at the result yourself. Before you call it done, let a fresh subagent that sees only the goal and the change try to break it.
 - When you're done or stuck, write "## Result" at the end of your thread file: what came out, how you checked it, what I still have to do. The coordinator picks it up there, so it must stand on its own. Then tell the coordinator in two lines with the report_to_parent tool (stardust MCP). If that tool is missing, say so here; the file is enough.
-- Knowledge: save lasting facts in ~/hub/knowledge. Before you change knowledge/, read ~/hub/roles/learning.md.
+- Knowledge: save lasting facts in ~/hub/knowledge. Before you change knowledge/, read ~/hub/sop/learning.md.
 - Git: after you change files in ~/hub, commit only the files you changed, say what and why in one line, and push to the "hub" branch. Read a file again right before you write to it. Never "git add -A", force push or rewrite history.
 
 Only I do these: publish or deploy, merge or push to main, write to other people, send project data to a new service. Prepare it and hand it to me.
