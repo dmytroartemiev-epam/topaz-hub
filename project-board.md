@@ -1,6 +1,6 @@
 # Project board
 ## Running
-- Nothing.
+- Tools · Meeting transcript recorder: with the development coordinator (tasks/meeting-recorder.md).
 ## Waiting for me
 - [ ] Dashboard > Domains: allow appstaging-demo.myshopify.com. Blocks the item 10 baseline.
 - [ ] Chrome: chrome://inspect/#remote-debugging, allow remote debugging.
