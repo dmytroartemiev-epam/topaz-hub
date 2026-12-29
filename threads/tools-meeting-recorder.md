@@ -29,7 +29,7 @@ Good result:
 - say -v Samantha played English through the speakers while recording. Transcript daily/2026-12-29-1808-test.md: all of it as Others (en), right.
 - Two short echoes leaked as Me ("One blocker.", "Thank you."): the filter kept every Me line under 4 words. Fixed (commit ea649fa): a short Me line is dropped only when the same phrase is inside an Others line within 1 s. Checked on these lines plus real replies ("Yes, exactly.", a later "Thank you." are kept). Rebuilt and installed.
 - Network: lsof on the app every 2-4 s through recording and transcription: 0 sockets (and whisper-cli checked while it ran). A Wi-Fi-off run is still to do when nothing else needs the network.
-- 1808-test.md (test) still in daily/: a hook blocks deleting in knowledge/raw, so Dmytro deletes it himself.
+- 1808-test.md (test) still in daily/: a hook blocks deleting in knowledge/raw, so Dmytro deletes it by hand.
 
 ## Status (2026-12-29 18:00, handover)
 - Code: branch tools/meeting-recorder, worktree ~/hub/.claude/worktrees/tools-meeting-recorder, last commit "mic menu, fresh engine per start…". Build+install: tools/meeting-recorder/build.sh (kills and reinstalls ~/Applications/Meeting Recorder.app). SwiftPM needs --disable-sandbox (in build.sh).
