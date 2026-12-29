@@ -49,6 +49,7 @@ Sorted from the KT files on 2026-12-29.
 - The browser fetches a repeated URL once, so the duplicates cost bytes, not requests. A stylesheet printed late in the body lets earlier content paint unstyled [H23].
 - `product-cto*.css` is PDP 2.0 only [H23].
 - Horizon's rule: no `!important` and no overrides [S3 47:54] [Plan S12].
+- In Horizon, `custom-style.css` (222 KB, 397 `!important`) is ported as is and linked once, from `snippets/custom-head-styles.liquid`. Dozens of Horizon cart, header and PDP snippets compensate for its rules by line number, so it is load-bearing there too (code, 2026-12-29).
 
 ## JavaScript
 - The mix: jQuery 1.11.1 (2014), loaded synchronously in `<head>` on every page, plus Slick, fancyBox 3.5.7 and Apple's minified `ac-modal`, next to Dawn's custom elements. `product-form.js` and much of `cart.js` are jQuery [H20] [H23].
