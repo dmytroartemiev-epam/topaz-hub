@@ -58,3 +58,8 @@ Still open:
 - Dmytro: delete knowledge/raw/meetings/daily/2026-12-29-1808-test.md by hand (a hook blocks it), and run the tccutil reset once before the next real meeting.
 
 Merge note for D: branch tools/meeting-recorder, only tools/meeting-recorder/ (Swift package, build.sh, README, Info.plist). Needs Homebrew whisper-cpp and the model file (paths in README). Merge into hub is D's/Dmytro's call; nothing is pushed.
+
+## Status (2026-12-29 18:50, stopped for usage limit)
+- D asked before QA: keep Others recording when the output device or sample rate changes; drop --selftest. Done in code, commit on tools/meeting-recorder ("System audio: rebuild the tap..."): listeners on default output / default system output (system object), tap format, aggregate nominal sample rate and is-alive; debounced 0.5 s on main, tap+aggregate torn down and rebuilt (writer stays open, gap = silence, TrackWriter already re-creates its converter on a new rate); retries every 2 s up to 1 min, then status "Mac's sound lost". --selftest removed. Builds and is installed.
+- NOT tested live yet. Next: Dmytro runs the tccutil reset, Start; I play `say` speech ~60 s; Dmytro switches System Settings > Sound > Output Razer Nommo V2 -> MacBook Pro Speakers -> back (optionally Audio MIDI Setup: Razer 48000 -> 44100 Hz). Check debug.log for "system: output device or format changed, capturing again" + "system: capture from <uid>", and that Others in the transcript is continuous. Watch for a rebuild loop (a change notice caused by the rebuild itself): log would show "capturing again" every ~0.5 s.
+- Then: fresh reviewer on this commit, update Result, tell D (D starts a QA thread). Wi-Fi-off run and deleting daily/2026-12-29-1808-test.md (Dmytro, by hand) still open.
