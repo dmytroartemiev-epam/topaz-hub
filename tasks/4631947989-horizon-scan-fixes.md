@@ -31,7 +31,7 @@ Source: Wrike 4631947989 "Misc Horizon bugs from Alex", created by Hy on 2026-12
 
 ## Plan, status, result (development coordinator)
 
-### Item 10 plan (2026-12-29, waiting for Dmytro's go)
+### Item 10 plan (2026-12-29, go from Dmytro 2026-12-29; thread running)
 What the code shows (local main 9f32cf0, 21 Dec; GitHub fetch blocked here, Dmytro pulls):
 - component-card-product-slider.css and component-net-monthly-pricing.css are linked inside the card and NMP snippets, so once per card. NMP renders from about 20 places, the cart drawer carousels and cart lines among them.
 - custom-head-styles.liquid loads ac-modal.min.css render-blocking on every page, plus ac-modal-custom, component-apple-care-modal and fontawesome.min.css deferred. The store locator CSS (two files) is render-blocking whenever settings.enable_my_store_locator is on, and the header uses the locator, so it's on every page.

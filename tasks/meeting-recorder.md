@@ -32,7 +32,7 @@
 
 ## Plan, status, result (development coordinator)
 
-### Plan (2026-12-29, waiting for Dmytro's go)
+### Plan (2026-12-29, go from Dmytro 2026-12-29; thread running)
 Engine: Whisper large-v3-turbo through whisper.cpp (Homebrew, runs on the Mac's GPU), after Stop, not live. It detects the language per chunk and knows Ukrainian well. Apple's new on-device speech (macOS 26) needs the language chosen up front and has no detection; its Ukrainian support is a guess, so not chosen.
 - Languages: the audio is cut at pauses into chunks of about 30 s to 2 min. Each chunk gets its language detected, limited to a list in settings (default en, uk, ru) so a short chunk isn't misread as Polish, then transcribed in that language. No translation.
 - Capture: mic through AVAudioEngine with Apple's echo cancelling on, so others' voices from speakers don't come back as "Me". The Mac's sound through a Core Audio system tap (macOS 14.4+), which needs only the "System audio recording" permission, not screen recording. Two tracks, "Me" and "Others", merged by time.
