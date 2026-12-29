@@ -1,9 +1,8 @@
 # Project board
 ## Running
 - Daily · Standup prep: standing thread, note each weekday ~16:35 with explanations and a "Learn today" item (threads/daily-standup.md).
-- Tools · Meeting transcript recorder: plan ready, waits for my go (tasks/meeting-recorder.md).
+- Tools · Meeting transcript recorder: being built by D's thread (tasks/meeting-recorder.md).
 ## Waiting for me
-- [ ] Go for the meeting recorder plan (about $5-10; tasks/meeting-recorder.md). Tell the development coordinator.
 - [ ] Dashboard > Domains: allow appstaging-demo.myshopify.com. Blocks the item 10 baseline.
 - [ ] Chrome: chrome://inspect/#remote-debugging, allow remote debugging.
 - [ ] Decide: Shopify Dev MCP (needs shopify.dev allowed, telemetry off)?
