@@ -71,3 +71,46 @@ Code ready in both worktrees, staged, not committed (the repo forbids committing
 - PR A extra (development coordinator): computed-style diff of every element, main vs PR A, on collection, cart page, open cart drawer and PDP at 375/768/1440; fix or report each difference.
 - PR B extra: same diff on the header (closed and open store popover), the open store drawer, and the stores page (/pages/<stores-locator-map page>); CLS at 3 widths; check the drawer opened right after load.
 - Then: /migration-gate per branch, commits, PR texts (title "fix: ...", target main), the custom-style.css proposal with Pass B unused-CSS per template, `## Result`, report_to_parent.
+
+## Migration gate, per branch (2026-12-29, after the handover)
+Both branches: CSS + Liquid → gates 0-8, 4b, L, V. Evidence this run: /tmp/t46/checkA.txt, checkB.txt, /tmp/t46/gl/rep-*.txt.
+- 0 Core Rules PASS: lint-migration 0 errors both. A: 3 warnings, all pre-existing (header-actions.liquid:282 is a comment; the two `.products` loops are unchanged, only moved into a capture). B: 0.
+- 1 Theme Check PASS: 315 errors / 375 warnings on both, equal to main.
+- 2 Performance PASS: only the 3 pre-existing large-asset warnings (custom-style, mapkit, marketing-style).
+- 3 Security PASS: 0 / 0 both.
+- 4 Defect scan PASS: independent review found 4, all fixed (see Status). 0 open.
+- 4b Ledger re-scan SKIP, needs a call: applies (A: collection_slider.liquid, B: component-my-store-locator.css carry baseline rows), but rescan.sh can't run here: its input "DEFECTS_LEDGER 10 3 1.md" is on no disk on this Mac or in either repo's history, and topa-app is checked out on main, not release-2.8. Hand check instead: the 3 baseline rows (`{{ section_title }}`; `.my-store-locator__close:hover`; `.my-store-locator__details-btn--secondary:hover`) are unchanged and stay in the same files; :hover blocks all still in @media (hover: hover), 9 on main = 7 + 2 after the split. So no disposition should come unbound, but only the real rescan proves it.
+- 5 Locale PASS: no new strings. 6 Accessibility PASS: scan 0 findings (A); B's one finding (outline:none, two rules) is on main unchanged; no markup or DOM order change. 7 SEO PASS: main-collection warning is pre-existing, no head/JSON-LD touched. 8 Unit & QA PASS: 1907/1909 tests, the 2 failures are the known worktree-only ones (h-image-sizes reads ../topa-app; disposition-bookkeeping reads the untracked ledger); B's 6 store locator tests updated; functional paths exercised in the browser (drawer, line removal, page 2, store popover/drawer/stores page).
+- L Web Vitals PASS on regression, with SKIPs for pre-existing "below good": cwv-report main vs A+B flagged renderLCP/FCP on home 768/1440 and collection 1440 (+75 to +130 ms). Re-captured: home 768 at 5 runs gave A+B slower once, PR A alone faster on a warm rerun (557 vs 987 ms); single runs swing 300→2300 ms on this uncached dev store, so the flag is noise, not a direction. TBT lower or equal in every cell; CLS equal everywhere. Per branch at 375 (3 runs): PR A alone and PR B alone show no gated metric worse beyond the floors (largest: cart LCP +62 ms on A, collection TBT +21 ms on B, both inside noise). Below "good" on both themes, pre-existing, not made worse: home TBT (560-1417 ms on A+B), PDP 1440 TBT 469, collection 1440 TBT 244, collection 768 CLS 0.224 (div.card1.card on main too).
+- V Visual parity PASS against the prior accepted state (main): computed-style diff of every element, 929 properties, 0 real differences on all surfaces listed in Status at 375/768/1440. The change is a refactor of how sheets load, so main is the reference, not topa-app.
+- Tally (both branches together): found 4 + noise flags 4 cells; fixed 4; rejected 4 (Gate L noise, re-capture evidence above); open 0 code defects; SKIP: 4b, and the pre-existing below-good metrics.
+
+## PR texts
+### PR A · bugfix/4631947989-card-styles-once → main
+Title: fix: link card stylesheets once per list instead of once per card
+Body:
+Collection, search, home sliders, the conversion module and the cart (page and drawer) linked component-card-product-slider, price-carousel, net-monthly-pricing and energy-rating once per card, so a 17-card collection page carried 17 copies of each. New snippets/card-stylesheets.liquid captures a list, prints each sheet the list really uses once before it, and strips the per-card copies. Paginated grids print their layout's sheets up front, since page 2 can need one page 1 didn't. Cards rendered alone (PDP blocks, Search & Discovery renders) keep their own links.
+Measured on APPStaging Demo (dev theme vs main, Playwright, 4x CPU, median of 3): stylesheet links home 105 → 59, collection 87 → 43, PDP 81 → 72, cart 59 → 36; TBT lower on all 4 pages at 375/768/1440 (with PR B: home 971 → 560 ms at 375); CLS unchanged. Computed styles of every element identical to main on collection (pages 1-2), cart page, cart after removing a line, open drawer, PDP.
+Checks: theme check equal to main; check.sh clean except 2 tests that fail only in a worktree.
+QA after push: collection page 2 and filters, cart line removal, cart drawer add/remove, conversion module on cart.
+
+### PR B · bugfix/4631947989-lazy-global-css → main
+Title: fix: defer the store locator drawer styles outside the stores page
+Body:
+component-my-store-locator.css (25.4 KB) was render-blocking on every page when the store locator is on, though most of it styles the drawer that opens on click. It's split: the blocking file keeps the header button and popover, mobile bar, store services list, drawer closed state and backdrop, and every rule with !important (14.4 KB); the drawer's insides move to new component-my-store-locator-drawer.css (12.4 KB), deferred, and blocking only on the stores page. All 134 rules identical, no cascade-order change. ac-modal.min.css, AppleCare and Font Awesome stay as they are: the modal sheet is shared by 23 snippets and hides adopted modals, so deferring it would flash them open.
+Measured: blocking CSS 5.1 → 3.6 KB gzip; the deferred sheet arrives before first paint at 4x CPU; computed styles identical to main on header with open popover, open drawer and stores page at 375/768/1440; CLS unchanged.
+Checks: theme check equal to main; 6 store locator tests read both files.
+QA after push: header store button and popover, open the drawer right after load, search a store, stores page.
+
+## custom-style.css proposal for Hy (no code)
+- Size: 222 KB source (196 KB without comments), served minified 152 KB, render-blocking on every page; 10,166 lines, 380 !important, 46 @media.
+- Unused per page (coverage on main, 375/1440): home 8-10 KB used, collection 6-8, PDP 12-13, cart 17-20 → 87-96% unused everywhere. It also shows twice in coverage (a preload plus the stylesheet, likely); check that first, it may be a free win.
+- By selector: cart 49 KB, PDP 24, header/nav/footer 17, marketing 11, modal 8, collection 6, mixed 75.
+- Split: (1) custom-style-base: header/nav/footer, modal, truly shared rules, blocking everywhere (~25-40 KB); (2) cart page rules loaded by the cart template, cart drawer rules deferred (the drawer is on every page but opens on click); (3) PDP and collection parts loaded by their templates or sections; (4) marketing rules moved into the sections that use them. Sort the 75 KB mixed part by coverage across the four templates before moving.
+- How: one part per PR, each with the computed-style diff we used here (every element, 3 widths) and a check that no rule changes order against the !important ones; Gate L per PR. Expected gain: about 130 KB less blocking CSS on every page.
+
+## Result (2026-12-29, interim: Lighthouse and commits pending)
+What came out: two branches, code staged, gate run done. PR A links each card sheet once per list (links per page roughly halved, TBT lower everywhere); PR B moves 12.4 KB of store locator drawer CSS out of the blocking path. No visual change: computed styles equal to main on every tested surface at 375/768/1440, CLS equal.
+Pages measured (all on appstaging-demo, `?preview_theme_id=<id>&pb=0`, main 191290048697 vs dev 191288377529): `/`, `/collections/iphone-accessories`, `/products/14-inch-macbook-pro-m4-mw2u3ll-a`, `/cart` with that MacBook Pro (variant 45385609412793) + AirTag (45385652306105), `/pages/store-locator`. Numbers: see Handoff "Static counts" and "Browser measurements", and the gate section above.
+Preview (A+B combined): https://appstaging-demo.myshopify.com?preview_theme_id=191288377529
+Still open: (1) the call on the gate SKIPs, then the two commits; (2) Lighthouse: Dmytro's run hasn't produced t46/lh/summary.json yet; (3) clean-up after that: delete theme 191290048697, the baseline-main and measure-ab worktrees, the preview cart.
