@@ -61,7 +61,7 @@ Rules:
 - Not needed: Trigger.dev (never used on our stores), LiftForward (via Hy), Adobe Analytics (via Pavel) [Plan 3] [S2 10:59].
 
 ## Recurring duties from January
-- Daily standup: 16:45 Kyiv time, weekdays (weekdays is a guess). A standup note is prepared in the project coordinator's chat at about 16:35 (scheduled job, renew every 30 days) [Dmytro, 2026-12-29].
+- Daily standup: 16:45 Kyiv time, weekdays (weekdays is a guess). A standup note with explanations is prepared in the thread "Daily · Standup prep" at about 16:35 (scheduled job in the project coordinator, renew every 30 days) [Dmytro, 2026-12-29].
 - Partner office hours: most likely Dmytro (Volodymyr's and Hy's time zones don't fit); Hy decides; with Yuliya Harelik-Mialeshka [Plan 5] [S2 24:55].
 - Release hand-off (build the package, share with Hy for Bloomfire): probably Dmytro, or whoever led most of the release [Plan 5] [S2 33:40].
 - Documentation before releases: everyone involved, with Nemanja [Plan 5].

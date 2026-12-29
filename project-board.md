@@ -1,5 +1,6 @@
 # Project board
 ## Running
+- Daily · Standup prep: standing thread, note each weekday ~16:35 with explanations and a "Learn today" item (threads/daily-standup.md).
 - Tools · Meeting transcript recorder: plan ready, waits for my go (tasks/meeting-recorder.md).
 ## Waiting for me
 - [ ] Go for the meeting recorder plan (about $5-10; tasks/meeting-recorder.md). Tell the development coordinator.
@@ -8,7 +9,7 @@
 - [ ] Decide: Shopify Dev MCP (needs shopify.dev allowed, telemetry off)?
 - [ ] Ask Volodymyr: does he answer Alex's 4-6; are item 8's test templates still used?
 - [ ] Take the KT questions to the team (archive/threads/kt-sorting.md, Result). 1-5 block January; Mykhailo leaves end of December.
-- [ ] Decide: more scheduled jobs (weekday ~9:00 board check; one reminder to ask Mykhailo before he leaves)? The standup note is set (weekdays ~16:35, expires 2027-01-28).
+- [ ] Decide: more scheduled jobs (weekday ~9:00 board check; one reminder to ask Mykhailo before he leaves)? The standup trigger is set (weekdays ~16:35, expires 2027-01-28).
 - [ ] Decide: development coordinator asks once, then brings it to me?
 - [-] Ask EPAM IT/security: may Outlook and Teams connect to this Apple-run Claude?
 - [ ] Decide: rotate the plain-text keys in the Fly configs and the theme tokens? (KT question 7)
