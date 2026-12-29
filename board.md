@@ -2,6 +2,7 @@
 ## Running
 - Nothing.
 ## Waiting for me
+- Push the hub branch from Terminal (github.com is blocked in the app). Check the repo is private first.
 - Take the KT questions to the team (list in archive/threads/kt-sorting.md, Result). Questions 1-5 block January.
 - Decide: should the plain-text keys in the Fly configs and the theme tokens be rotated? (KT question 7)
 ## Next
