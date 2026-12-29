@@ -8,7 +8,7 @@ Paused 2026-12-29 ~19:00 for the usage limit: every thread writes its Status and
 - ✓ Baseline measured — Gate L on main, 4 pages × 3 widths
 - ✓ Fixes measured — Gate L on PR A + B; 16 screenshots, no visible change
 - ✓ Committed — PR A 4a51cd8, PR B 8b19657, local; Gate 4b hand-checked
-- → QA ~1–2 h — fresh QA thread running
+- → QA — code reading passed, no blocker; browser checks next session (free the Playwright browser first)
 - → Your Lighthouse run ~20 min — command on the list below, visible Chrome
 - · Your review — before/after, screenshots, PR texts; you merge
 - Risk: Volodymyr's branch — touches 2 of the same files; whoever merges second rebases
