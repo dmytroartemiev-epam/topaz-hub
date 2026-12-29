@@ -2,14 +2,15 @@
 ## Running
 - Nothing.
 ## Waiting for me
-- Push the hub branch from Terminal (github.com is blocked in the app). Check the repo is private first.
-- Take the KT questions to the team (list in archive/threads/kt-sorting.md, Result). Questions 1-5 block January.
-- Decide: should the plain-text keys in the Fly configs and the theme tokens be rotated? (KT question 7)
+- Pushes: github.com is blocked in the app, so I commit and you push from Terminal (or you allow github.com in the sandbox).
+- Start the development coordinator: a session with HUB_ROLE=development (an app profile with that variable).
+- For the first code task: repos in ~/hub/repos, GitHub access for them, a test store and preview theme, and the three test brands (simple, most customised, other language/currency/tax).
+- Take the KT questions to the team (archive/threads/kt-sorting.md, Result). Questions 1-5 block January.
+- Decide: rotate the plain-text keys in the Fly configs and the theme tokens? (KT question 7)
 ## Next
 - When answers come back: fix the notes where sources disagree.
 ## Done
-- 2026-12-29: kt-sorting done: 18 notes in knowledge, indexed; checked raw untouched, no secret values, sources tagged, 50-SKU conflict confirmed in both sources.
-- 2026-12-29: app MCP server (stardust) is on; I open Threads myself with start_thread, they report back with report_to_parent.
-- 2026-12-29: sidebar-test archived (Agent tool only makes hidden subagents, not threads).
-- 2026-12-29: moved to ~/Work/hub (~/hub is a shortcut). In the app: role and board load at start, guard blocks push to main.
-- 2026-12-28: thread setup works in the terminal (teammates, guard blocks push to main). bin/thread (cmux) archived.
+- 2026-12-29: final setup: project and development coordinators, workflow, QA, learning rules, costs, git. hub branch pushed.
+- 2026-12-29: kt-sorting done: 18 notes in knowledge, indexed and checked.
+- 2026-12-29: I open threads with start_thread; they report back with report_to_parent.
+- 2026-12-29: moved to ~/Work/hub (~/hub links to it). Role and board load at start; guard blocks push to main.

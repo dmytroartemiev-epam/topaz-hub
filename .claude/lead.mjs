@@ -9,7 +9,8 @@ const LONG_CHAT = 150_000;     // tokens in the chat; reminds again every 75,000
 const TIDY_DAYS = 7;
 
 const hub = join(homedir(), "hub");
-const stateFile = join(hub, ".claude", "lead-state.json");
+const dev = process.env.HUB_ROLE === "development";
+const stateFile = join(hub, ".claude", dev ? "development-state.json" : "lead-state.json");
 const now = Date.now();
 const read = (f) => { try { return readFileSync(f, "utf8"); } catch { return ""; } };
 const json = (t) => { try { return JSON.parse(t); } catch { return {}; } };
@@ -21,8 +22,8 @@ if (process.argv[2] === "load") {
     const t = read(join(hub, f));
     return t.length > max ? `${t.slice(0, max)}\n(cut: ${f} is too long, shorten it)` : t;
   };
-  let out = part("roles/lead.md", 5000);
-  for (const [f, max] of [["roles/how-we-work.md", 1500], ["board.md", 1700], ["knowledge/index.md", 1300]])
+  let out = part(dev ? "roles/development.md" : "roles/lead.md", 5000);
+  for (const [f, max] of [["roles/how-we-work.md", 1500], [dev ? "dev-board.md" : "board.md", 1700], ["knowledge/index.md", 1300]])
     out += `\n\n# ~/hub/${f}\n${part(f, max) || "(nothing here yet)"}`;
   const tidied = state.tidied ?? now;
   if (now - tidied > TIDY_DAYS * 864e5) {

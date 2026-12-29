@@ -1,0 +1,16 @@
+# How a task runs
+Read this when a task starts. It's how we usually work, not a law: if you see a better way, say so.
+
+## Steps
+1. Check the notes and the code first. Tell me in short what is asked, what is unclear and what you recommend. Challenge it if it's the wrong solution.
+2. Small and easy to undo: just do it. Cart, checkout, prices, customer data, app access, live theme settings or many brands: show me a short plan and wait for my go.
+3. One task, one code thread, one worktree. At most three code threads at once. Change only what the task asks; other ideas go on the board.
+4. We build for about 100 brands in different countries. Differences go into settings, metafields or metaobjects, not into code for one brand.
+5. QA (roles/qa.md) checks phone and desktop, and three kinds of brand: a simple one, the most customised one, and one with another language, currency or tax. Problems go back to the code thread.
+6. Then the development coordinator shows me what changed, screenshots, what wasn't tested and the pull request text. I review and merge.
+
+## Costs
+- Look in the notes first. Open raw files only when the notes don't have the answer.
+- At most three subagents per job, split by file, so nothing is read twice. Reading and searching use Sonnet (the default for subagents). Plans, code and reviews use Opus: pass model opus.
+- Threads run on Medium. High is for big plans, hard bugs, cart and checkout.
+- Before a job that could cost more than about $5, tell me the rough cost and wait.
