@@ -14,10 +14,13 @@
 **Tools · Meeting recorder** — menu bar app, records with consent, transcribes on this Mac into raw/meetings. Thread Medium, hub-1e.
 - ✓ App built — whisper.cpp and model installed
 - ✓ Mic test passed — Ukrainian almost word for word; freeze fixed
-- → Echo + offline checks ~30 min — speakers test, Wi-Fi off
-- · Wrap-up — how-to, delete test files (your OK), merge note, QA
+- ✓ Echo test passed — short-echo leak fixed; 0 network sockets while recording and transcribing
+- → Wrap-up ~30 min — how-to, merge note
+- · Your Wi-Fi-off check — when no other chat needs the network
+- · QA
 
 ## Waiting for me
+- [ ] Recorder: delete the last test transcript 1808-test.md by hand (hooks block it for chats)
 - [ ] Board cards: OK to merge board/visual-progress into hub and restart the board server
 - [ ] 4631947989: run the Lighthouse command (~20 min, 24 Chrome windows), then tell D
 ## Next
