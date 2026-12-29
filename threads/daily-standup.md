@@ -22,4 +22,4 @@ Dmytro may ask anything here ("what does X mean", "explain this before I say it"
 This thread doesn't finish: don't write a Result. Use report_to_parent only when something needs the project coordinator (a fact that's wrong in the notes, a new task, a promise Dmytro made on the call).
 
 ## Covered in "Learn today"
-- (nothing yet)
+- 2026-12-29: CLS and deferring CSS (theme-code-and-translations, Performance and CLS)
