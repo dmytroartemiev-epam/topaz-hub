@@ -17,27 +17,79 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
 const CHECK = /^\s*- \[( |x|X|-)\] (.*)$/; // [ ] open, [x] done, [-] skipped
 
+// A running task in the board format (sop/preferences.md): a paragraph that starts with **title**, then
+// "- " steps marked ✓ done, → now, · next, and "Risk:" lines. It renders as a card with a progress bar
+// and a step timeline. Anything else renders as plain text, as before.
+const STEP = { "✓": "done", "→": "now", "·": "next" };
+const ESTIMATE = /~\s?[\d.,]+(?:\s?[–-]\s?[\d.,]+)?\s?(?:h|min|mins|hours?|days?)\b(?:\s*\(guess\))?/g;
+const pills = (html) => html.split(/(<code>.*?<\/code>)/).map((part, i) => i % 2 ? part : part.replace(ESTIMATE, (e) => {
+  const guess = /\(guess\)/.test(e);
+  return `<span class="pill${guess ? " guess" : ""}"${guess ? ' title="a guess"' : ""}>${e.replace(/\s*\(guess\)/, "")}${guess ? "?" : ""}</span>`;
+})).join("");
+
+// "Short title — detail": the short part reads first, the detail is quieter.
+const step = (t) => {
+  const i = t.indexOf(" — ");
+  if (i >= 0 && (t.slice(0, i).match(/\*\*/g) || []).length % 2) return pills(inline(t)); // " — " inside **bold**
+  return i < 0 ? pills(inline(t)) : `<b>${pills(inline(t.slice(0, i)))}</b> <span class="detail">— ${pills(inline(t.slice(i + 3)))}</span>`;
+};
+
+function card(c) {
+  const m = c.head.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+  let rest = m[2], link = "";
+  // The preview link: after "Preview:", or a bare link at the end of the paragraph. Other links stay in the text.
+  const take = (re) => { const m = rest.match(re); if (!m) return false; link = m[1]; rest = rest.replace(m[0], " "); return true; };
+  take(/Preview:\s*(https?:\/\/[^\s)]+?)[.,;]?(?=[\s)]|$)/) || take(/(?:^|\s)(https?:\/\/[^\s)]+?)[.,;]?\s*$/);
+  rest = rest.replace(/\(\s*\)/, "").replace(/\s+([.,;)])/g, "$1").replace(/\s+/g, " ").trim();
+  const meta = rest.match(/^\(([^)]*)\)[.:]?\s*/);
+  if (meta) rest = rest.slice(meta[0].length);
+  rest = rest.replace(/^[—–-]\s*/, "");
+  const why = rest.replace(/^Why:\s*/, "");
+  const done = c.steps.filter((s) => s.kind === "done").length, now = c.steps.filter((s) => s.kind === "now").length;
+  const all = c.steps.length, pct = (n) => (all ? (100 * n) / all : 0).toFixed(1);
+  let h = `<div class="card"><div class="card-head"><h3>${inline(m[1])}</h3>`
+    + (link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Preview ↗</a>` : "") + "</div>";
+  if (meta) h += `<div class="meta">${inline(meta[1])}</div>`;
+  if (why) h += `<p class="why">${/^Why:/.test(rest) ? "<b>Why</b> " : ""}${pills(inline(why))}</p>`;
+  if (all) h += `<div class="progress" title="${done} of ${all} steps done"><div class="bar"><i class="d" style="width:${pct(done)}%"></i><i class="n" style="width:${pct(now)}%"></i></div>`
+    + `<span>${done} of ${all} done</span></div>`;
+  if (all) h += `<ol class="steps">${c.steps.map((s) => `<li class="${s.kind}"><span>${s.kind === "now" ? '<em class="tag">Now</em> ' : ""}${step(s.text)}</span></li>`).join("")}</ol>`;
+  h += c.risks.map((r) => `<div class="risk"><em class="tag">Risk</em> ${step(r)}</div>`).join("");
+  return h + "</div>";
+}
+
 function board(file, live) {
   let md = "";
   try { md = readFileSync(join(hub, file), "utf8"); } catch { return ""; }
-  let title = file, html = "", open = false, section = "";
-  const close = () => { if (open) html += "</ul>"; open = false; };
+  let title = file, html = "", open = false, section = "", task = null;
+  const flush = () => { if (task) html += card(task); task = null; };
+  const close = () => { flush(); if (open) html += "</ul>"; open = false; };
   const end = () => { close(); if (section) html += "</section>"; section = ""; };
-  md.split("\n").forEach((line, n) => {
+  const lines = md.split("\n");
+  lines.forEach((line, n) => {
     const box = line.match(CHECK);
-    if (line.startsWith("# ")) title = line.slice(2);
+    const item = !box && line.match(/^\s*- (.*)$/);
+    const step = item && item[1].match(/^([✓→·])\s*(?:Now:\s*)?(.*)$/);
+    const risk = task && line.match(/^\s*(?:- )?Risk:\s*(.*)$/i);
+    if (task && step) task.steps.push({ kind: STEP[step[1]], text: step[2] });
+    else if (task && risk) task.risks.push(risk[1]);
+    else if (task && !line.trim()) {}
+    else if (task && task.steps.length && /^\s+\S/.test(line) && !item) task.steps.at(-1).text += " " + line.trim(); // wrapped step
+    else if (line.startsWith("# ")) title = line.slice(2);
     else if (line.startsWith("## ")) {
       end();
       section = line.slice(3).trim();
       html += `<section class="${section.toLowerCase().replace(/[^a-z]+/g, "-")}"><h2>${inline(section)}</h2>`;
-    } else if (box || /^\s*- /.test(line)) {
+    } else if (/^\*\*[^*]+\*\*/.test(line) && /^\s*- [✓→·]/.test(lines[n + 1] ?? "")) { close(); task = { head: line.trim(), steps: [], risks: [] }; }
+    else if (box || item) {
+      flush();
       if (!open) { html += "<ul>"; open = true; }
       if (box) {
         const done = /x/i.test(box[1]), skipped = box[1] === "-";
         const data = ` data-file="${esc(file)}" data-line="${n}" data-text="${esc(box[2])}"`;
         html += `<li class="box${done ? " ticked" : ""}${skipped ? " skipped" : ""}"><label><input type="checkbox"${done ? " checked" : ""}${live ? "" : " disabled"}${data}>`
           + `<span>${inline(box[2])}</span></label>${live ? `<button class="skip" title="${skipped ? "Bring back" : "Skip"}"${data}>×</button>` : ""}</li>`;
-      } else html += `<li>${inline(line.replace(/^\s*- /, ""))}</li>`;
+      } else html += `<li>${inline(item[1])}</li>`;
     } else if (line.trim()) { close(); html += `<p>${inline(line)}</p>`; }
   });
   end();
@@ -73,8 +125,10 @@ export function pageHtml(live) {
   const when = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
   return `<!DOCTYPE html><html><head><meta charset="utf-8">${live ? "" : '<meta http-equiv="refresh" content="10">'}
 ${icon}<title>Boards</title><style>
-:root { color-scheme: light dark; --fg: #1d1d1f; --dim: #6e6e73; --line: #d2d2d7; --wait: #b25000; --run: #0a6ed1; }
-@media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --dim: #98989d; --line: #3a3a3c; --wait: #ff9f0a; --run: #64a8ff; } }
+:root { color-scheme: light dark; --fg: #1d1d1f; --dim: #6e6e73; --line: #d2d2d7; --wait: #b25000; --run: #0a6ed1;
+  --ok: #248a3d; --card: #f5f5f7; --nowbg: #e8f1fc; --riskbg: #fff4e5; --pill: #e5e5ea; }
+@media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --dim: #98989d; --line: #3a3a3c; --wait: #ff9f0a; --run: #64a8ff;
+  --ok: #30d158; --card: #1c1c1e; --nowbg: #10263f; --riskbg: #3a2a12; --pill: #2c2c2e; } }
 body { font: 14px/1.45 -apple-system, system-ui, sans-serif; color: var(--fg); margin: 16px 18px; }
 h1 { font-size: 17px; margin: 0 0 6px; }
 h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 14px 0 4px; }
@@ -90,6 +144,31 @@ button.skip:hover { opacity: 1; color: var(--fg); } li.skipped button.skip { opa
 .done { color: var(--dim); font-size: 13px; }
 article + article { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; }
 code { font: 12px ui-monospace, Menlo, monospace; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0 10px; }
+.card-head { display: flex; align-items: flex-start; gap: 10px; } .card h3 { font-size: 15px; margin: 0; flex: 1; }
+.btn { flex: none; font-size: 12px; text-decoration: none; color: #fff; background: var(--run); border-radius: 6px; padding: 3px 9px; }
+.meta { color: var(--dim); font-size: 12px; margin-top: 1px; } .why { margin: 6px 0 0; }
+.progress { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; font-size: 12px; color: var(--dim); }
+.bar { flex: 1; height: 8px; border-radius: 4px; background: var(--pill); overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; } .bar .d { background: var(--ok); }
+.bar .n { background: repeating-linear-gradient(45deg, var(--run) 0 4px, transparent 4px 8px); opacity: .8; }
+ol.steps { list-style: none; margin: 6px 0 0; padding: 0; }
+ol.steps li { position: relative; padding: 2px 6px 6px 26px; margin: 0; }
+ol.steps li::before { content: ""; position: absolute; left: 8px; top: 4px; width: 12px; height: 12px; border-radius: 50%;
+  box-sizing: border-box; border: 2px solid var(--line); background: var(--card); z-index: 1; font: bold 9px/8px system-ui; color: #fff; text-align: center; }
+ol.steps li::after { content: ""; position: absolute; left: 13px; top: 10px; bottom: -4px; width: 2px; background: var(--line); }
+ol.steps li:last-child::after { display: none; }
+ol.steps li.done::before { content: "✓"; background: var(--ok); border-color: var(--ok); } ol.steps li.done::after { background: var(--ok); }
+ol.steps li.done { color: var(--dim); }
+ol.steps li.now { background: var(--nowbg); border-radius: 6px; } ol.steps li.now > span > b { color: var(--run); }
+.tag { font-style: normal; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #fff; background: var(--run); border-radius: 4px; padding: 1px 5px; vertical-align: 1px; }
+.risk .tag { background: var(--wait); } .detail { color: var(--dim); } ol.steps li.done b { font-weight: 500; }
+ol.steps li.now::before { border-color: var(--run); background: var(--run); box-shadow: 0 0 0 3px var(--nowbg), 0 0 0 4px var(--run); }
+ol.steps li.next { color: var(--dim); }
+.pill { display: inline-block; font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 8px; background: var(--pill); color: var(--fg); white-space: nowrap; }
+.pill.guess { background: none; border: 1px dashed var(--dim); line-height: 14px; }
+.risk { margin-top: 6px; padding: 4px 8px; border-left: 3px solid var(--wait); background: var(--riskbg); border-radius: 4px; font-size: 13px; }
+
 footer { color: var(--dim); font-size: 11px; margin-top: 18px; }
 </style></head><body>
 ${BOARDS.map((f) => board(f, live)).join("\n")}
