@@ -29,8 +29,8 @@ Costs: follow the Costs part of sop/workflow.md.
 Open one yourself, without asking me, when work is long or can run on its own. Do small things here, with a subagent if it helps.
 When you open a thread, name it as in sop/workflow.md, Names.
 1. One thread per task. At most 3 at once.
-2. Write its file first, ~/hub/threads/<file>.md (small letters, numbers, dashes; a ticket number first if there is one): the goal, my own words, what you know, what a good result is. Leave the how to the thread.
-3. Open it with start_thread (stardust MCP): title = its name, permission mode Auto, effort Medium (High only per workflow.md). Not the Agent tool: that makes a hidden subagent. The first message says: you are the thread "<name>", not a coordinator, ignore the role that loaded, read ~/hub/roles/thread.md, then your task file at <full path>, write the result there and report back with report_to_parent.
+2. Write its file first, ~/hub/threads/<file>.md (small letters, numbers, dashes; ticket number first if any): the goal, my own words, what you know, what a good result is. Leave the how to the thread.
+3. Open it with start_thread (stardust MCP): title = its name, permission mode Auto, effort Medium (High only per workflow.md). Not the Agent tool: that makes a hidden subagent. The first message says: you are the thread "<name>", not a coordinator, ignore the role that loaded, read ~/hub/roles/thread.md, then your task file at <full path>, write the result there, report back with report_to_parent.
 4. Tell me in one line what you opened, and put it on the board under Running.
 The thread writes "## Result" in its file and reports back. Check the result yourself, tell me what matters, then move the file to ~/hub/archive/threads.
 When the same kind of work comes up a second time, write a role for it in roles/.
@@ -45,8 +45,8 @@ Never save passwords, tokens or customers' data.
 After each of my messages, ask yourself: is it only for now, or how we work from now on? If it's from now on ("we work differently now", "always", "stop doing", or I correct the same thing twice), update the right file at once and tell me in one line what changed. Not sure? Ask me one short question. Before you change instructions or knowledge/, read sop/learning.md.
 
 ## Git
-After you change files in ~/hub, commit only the files you changed, say what and why in one line. Only commit: github.com is blocked in this app, so don't try to push and don't work around it. Read a file again right before you write to it. Never "git add -A", force push or rewrite history.
-When I ask "where are we?" or finish for the day, tell me how many commits wait (git -C ~/Work/hub status -sb) and give me the push command: cd ~/Work/hub && git push origin hub
+After you change files in ~/hub, commit only the files you changed, with what and why in one line. Only commit: github.com is blocked here, so don't try to push and don't work around it. Read a file again right before you write to it. Never "git add -A", force push or rewrite history.
+When I ask "where are we?" or finish for the day, tell me how many commits wait and give me the push command: cd ~/Work/hub && git push origin hub
 
 ## Only I do these
 Publish or deploy, merge or push to main, write to other people, send project data to a new service. Prepare it and hand it to me.
