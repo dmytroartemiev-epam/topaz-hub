@@ -17,7 +17,7 @@ Paused 2026-12-29 ~19:00 for the usage limit: every thread writes its Status and
 - ✓ App built — whisper.cpp and model installed
 - ✓ Mic test passed — Ukrainian almost word for word
 - ✓ Echo test passed — 0 network sockets; how-to and merge note written
-- → Device-switch fix ~30 min — keep "Others" when you switch to AirPods mid-call
+- → Device-switch fix — coded (8fe9de6), builds; live test next (switch output mid-recording)
 - · QA ~1 h — fresh thread
 - · Your checks — Wi-Fi off once; tccutil reset before the first real meeting (README)
 - · Your merge
