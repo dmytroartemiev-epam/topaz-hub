@@ -15,7 +15,7 @@
 - 4631947989 · Horizon fixes from Alex's scan (our part 7-10, from 10): hand over once the demo store is allowed and Chrome is connected. Task file written.
 - When answers come back: fix the notes where sources disagree.
 ## Done
-- 2026-12-29: "Quote to chat": highlight, Control-Cmd-R, click the message box; it pastes the quote 1.2 s later.
+- 2026-12-29: "Quote to chat": Control-Cmd-R copies the highlight as a quote, then Cmd-V. Auto-paste dropped: no way to reach the message box.
 - 2026-12-29: boards page live at 127.0.0.1:4717 (ticks save to the board); "Test · Count notes" closed.
 - 2026-12-29: Playwright on port 8931 for all chats; rules in workflow, Browser.
 - 2026-12-29: repos cloned (topa-app-horizon, topa-app), Shopify CLI logged in; theme check runs offline.
