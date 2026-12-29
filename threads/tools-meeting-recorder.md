@@ -40,3 +40,21 @@ Good result:
 - Every rebuild needs that tccutil reset again. Consider a stable self-signed signing identity before handing over.
 - Still to do after the mic works: test echo with speakers, delete test transcripts in knowledge/raw/meetings/daily (2026-12-29-1706, -1749, -1752 and new test ones) with Dmytro's ok, Wi-Fi-off check, README how-to, Result section, merge note for the dev coordinator, report_to_parent.
 - Self-test mode (--selftest N) stalled once (timer never fired); not needed, could be removed.
+
+## Result (2026-12-29 18:30)
+What came out: Meeting Recorder, a menu bar app (no Dock icon, starts at login) in tools/meeting-recorder, branch tools/meeting-recorder (commits 163a12a..f0c97f0 plus README 1e5266e). One click Start > "Yes, everyone agreed", one click Stop and save. Me = mic, Others = system audio, transcribed on the Mac with whisper.cpp large-v3-turbo, each part in its own language, header with date, duration, languages, consent, speakers, model; audio deleted afterwards. How-to: tools/meeting-recorder/README.md.
+
+How it was checked:
+- Test tracks: en/uk/ru right per part; 5 min of speech in 63 s (30-min call about 6 min).
+- Live, Dmytro's AT2040USB: Ukrainian read as Me (uk), near word for word; nothing lost at Stop.
+- Live, speakers: English from the Mac all as Others; short echoes into Me fixed (ea649fa, f0c97f0).
+- Network: 0 sockets (lsof every 2-4 s) through recording and transcription.
+- Two fresh reviewers (full code earlier, today's fixes now); their findings fixed: freeze after Start with a chosen mic (df298b7), one-word replies dropped as echo, unplugged chosen mic not logged or recovered.
+
+Still open:
+- Wi-Fi-off run: Dmytro couldn't turn Wi-Fi off today (another session was working). lsof already shows no network; this is the last formal check.
+- Every rebuild needs the tccutil reset in the README (ad-hoc signing). A stable self-signed identity would end that; none exists on this Mac (security find-identity: 0).
+- Not done from the first review: output device change mid-meeting (system audio tap not rebuilt), sample rate change listeners. --selftest stalled once, could be removed.
+- Dmytro: delete knowledge/raw/meetings/daily/2026-12-29-1808-test.md by hand (a hook blocks it), and run the tccutil reset once before the next real meeting.
+
+Merge note for D: branch tools/meeting-recorder, only tools/meeting-recorder/ (Swift package, build.sh, README, Info.plist). Needs Homebrew whisper-cpp and the model file (paths in README). Merge into hub is D's/Dmytro's call; nothing is pushed.
