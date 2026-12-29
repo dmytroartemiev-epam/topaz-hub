@@ -5,3 +5,4 @@
 - Notes I take into meetings (standup, meeting prep) must let me understand what I say: each point with what it means and why, terms explained, likely questions with answers. Onboard me, don't just list. (asked 2026-12-29, so I can speak for the work myself)
 - Running items on the boards: a bold title (why and preview link after a dash), then one step per line: ✓ done, → now, · next, a short label of a few words with a rough estimate, details after " — ". Readable at a glance; the boards page hides the details until I click. (asked 2026-12-29: long text is a long read for me)
 - I'm a visual learner: show status, steps and plans visually where the medium allows (the boards page, diagrams, screenshots), not only as text. (asked 2026-12-29)
+- Trial: in status answers, one dot line per task, like "Item 10 ●●●●◉○○○ measuring fixes" (● done, ◉ now, ○ next). Keep it if I find it useful. (asked 2026-12-29)
