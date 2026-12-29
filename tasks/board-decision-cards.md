@@ -22,3 +22,4 @@
 **Good result:** both boards draw decision cards; one click records the choice in the .md; old plain items still work; P and D can read "→ <choice>" and act on it.
 
 ## Plan, status, result (development coordinator)
+- 2026-12-29: thread "Board · Decision cards" started (Medium, ~$2-4), thread file threads/board-decision-cards.md. Merge after Dmytro's yes.
