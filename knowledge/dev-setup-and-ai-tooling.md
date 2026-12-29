@@ -96,6 +96,12 @@ Sorted from the KT files on 2026-12-29.
 - If the Claude Code sandbox blocks github.com, agents can't `git fetch`; fetch yourself when a target branch may have moved [H8].
 - Headless mode: Dmytro suggested it; Mykhailo thinks it is blocked for us (untested) [S3 1:31:09] [S3 1:31:23].
 
+## In our hub set-up (checked 2026-12-29)
+- The app's network proxy blocks shopify.dev and appstaging-demo.myshopify.com; Shopify CLI works from Terminal. Allowing a domain is Dmytro's call (Dashboard > Domains) [checked 2026-12-29].
+- `shopify theme check` runs offline. On topa-app-horizon main (9f32cf0): 690 offenses in 156 of 749 files, 315 errors and 375 warnings [checked 2026-12-29].
+- The Chrome browser tools need Chrome open with remote debugging allowed (chrome://inspect/#remote-debugging) [checked 2026-12-29].
+- Shopify Dev MCP (`npx -y @shopify/dev-mcp@latest`, npm 1.19.8): docs and API schema search, GraphQL/Liquid/theme validation, no store access. Published builds send tool inputs and results to shopify.dev; opt out with an empty ~/.config/shopify-ai-toolkit/opt-out. Shopify also offers an "AI Toolkit" plugin [npm readme, 2026-12-29].
+
 ## Where sources disagree
 - MCP endpoint: the plan says add `http://localhost:8931/mcp` in each repo [Plan 3]; the handbook says Horizon uses `/sse` [H8].
 - Timing of the Claude files on main: handbook (19 Dec) says on main [H8]; Mykhailo merged them on 21 Dec [S2 11:59].
