@@ -1,7 +1,7 @@
 # Dev board
 ## Running
 - 4631947989 · Faster collection, cart (item 10, High): Gate L baseline done; PR A + PR B being measured; Lighthouse script for Dmytro coming
-- Tools · Meeting transcript recorder (Medium): app built on tools/meeting-recorder; waits for the model download, then tests
+- Tools · Meeting transcript recorder (Medium): app built on tools/meeting-recorder; waits for the model download, then tests. Reach it with SendMessage to hub-1e; its report may not reach D, so read its Result in threads/tools-meeting-recorder.md
 ## Waiting for me
 - [ ] Meeting recorder: finish the model download
 ## Next
