@@ -20,13 +20,12 @@
 - · QA
 
 ## Waiting for me
-- [ ] Recorder: delete the last test transcript 1808-test.md by hand (hooks block it for chats)
 - [ ] Board cards: OK to merge board/visual-progress into hub and restart the board server
 - [ ] 4631947989: run the Lighthouse command (~20 min, 24 Chrome windows), then tell D
 ## Next
 - Items 7–9 of Alex's scan, after item 10
 ## Done
-- 2026-12-29: recorder test transcripts: OK to delete (ticked)
+- 2026-12-29: recorder test transcripts deleted, daily folder empty
 - 2026-12-29: boards page cards built (branch board/visual-progress), waits for merge
 - 2026-12-29: demo store and Shopify login domains allowed, shopify.dev for docs
 - 2026-12-29: Shopify Dev MCP added (user scope, telemetry off)
