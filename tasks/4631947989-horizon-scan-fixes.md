@@ -50,5 +50,4 @@ Cart: PR A changes only where stylesheets are linked on the cart page and drawer
 - Dev theme 191288377529 on APPStaging Demo, preview https://appstaging-demo.myshopify.com?preview_theme_id=191288377529. Gate L baseline on main done (4 pages × 3 widths). PR A cuts stylesheet links home 105→59, collection 87→43, cart 59→36; PR B takes 12.4 KB off the blocking path.
 - Chrome DevTools MCP can't connect from the thread, and its Lighthouse has no performance score. So real Lighthouse: Dmytro runs a script from the thread in Terminal (asked: main on its own unpublished baseline theme, PR A+B on the dev theme, 3 runs median, pb=0).
 - Collection = the PLP with the most cards, not a base collection. Daily note given to Dmytro 2026-12-29 (open questions: Volodymyr on item 8 templates, Hy on custom-style.css scope, Alex on the collection URL measured).
-- Queued to the thread at 17:33, maybe not delivered yet: the baseline-theme + Lighthouse-script request and the shopify.dev note. After a restart, check its Status and resend if it doesn't mention them.
 - Next for me: PR checks against the task, then a QA thread, then the summary with the preview link and PR texts.
