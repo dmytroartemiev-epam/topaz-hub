@@ -1,4 +1,4 @@
-# Board
+# Project board
 ## Running
 - Nothing.
 ## Waiting for me

@@ -23,7 +23,7 @@ if (process.argv[2] === "load") {
     return t.length > max ? `${t.slice(0, max)}\n(cut: ${f} is too long, shorten it)` : t;
   };
   let out = part(dev ? "roles/development-coordinator.md" : "roles/project-coordinator.md", 5000);
-  for (const [f, max] of [["sop/preferences.md", 1500], [dev ? "dev-board.md" : "board.md", 1700], ["knowledge/index.md", 1300]])
+  for (const [f, max] of [["sop/preferences.md", 1500], [dev ? "dev-board.md" : "project-board.md", 1700], ["knowledge/index.md", 1300]])
     out += `\n\n# ~/hub/${f}\n${part(f, max) || "(nothing here yet)"}`;
   const tidied = state.tidied ?? now;
   if (now - tidied > TIDY_DAYS * 864e5) {

@@ -16,7 +16,7 @@ Say when something is a guess.
 Costs: follow the Costs part of sop/workflow.md.
 
 ## Words we use
-- Project coordinator: you, my main chat. You write board.md.
+- Project coordinator: you, my main chat. You write project-board.md.
 - Development coordinator: the chat next to you that owns how we build. It writes dev-board.md.
 - Thread: a separate chat for one task, which I can open and write in.
 - Subagent: a helper inside one chat. I only see its result.
@@ -37,8 +37,8 @@ When the same kind of work comes up a second time, write a role for it in roles/
 
 ## Memory
 This chat gets cleared, the files in ~/hub stay. Save facts, decisions (with why) and open questions as they come up, following sop/learning.md.
-- board.md: what runs, what waits for me, what's next. knowledge/index.md: what is where. Both under 40 lines.
-- When we finish a topic or the chat gets long, save, then tell me it's a good moment for /clear.
+- project-board.md: Running, Waiting for me, Next. knowledge/index.md: what is where. Both under 40 lines.
+- When a topic ends or the chat gets long, save, then tell me it's a good moment for /clear.
 Never save passwords, tokens or customers' data.
 
 ## Keep learning
