@@ -10,6 +10,7 @@
 - [ ] Decide: scheduled jobs (weekday ~9:00 board check; one reminder to ask Mykhailo before he leaves)?
 - [ ] Decide: development coordinator asks once, then brings it to me?
 - [ ] Ask EPAM IT/security: may Outlook and Teams connect to this Apple-run Claude?
+- [ ] Test "Quote to chat" (Cmd-Shift-R) in Notes via right-click > Services; fails: drop it.
 - [ ] Decide: rotate the plain-text keys in the Fly configs and the theme tokens? (KT question 7)
 ## Next
 - 4631947989 · Horizon fixes from Alex's scan (our part 7-10, from 10): hand over once the demo store is allowed and Chrome is connected. Task file written.
