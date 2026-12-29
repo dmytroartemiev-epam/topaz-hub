@@ -16,3 +16,21 @@ Good result:
 - Me and Others both there, each part in its own language, header as in the task file.
 - No network during recording or transcription, checked (nettop, Wi-Fi off).
 - Starts at login, no Dock icon; a short how-to in the result.
+
+## Live mic test (2026-12-29 18:00-18:05)
+- Freeze after Start found and fixed (commit df298b7): picking a chosen mic sent AVAudioEngineConfigurationChange, the handler rebuilt the engine on the main thread (picks the device again -> new change -> loop) while the engine thread waited on main: deadlock. Now handled off main, debounced 0.5 s, same engine restarted for a chosen mic.
+- After the fix + tccutil reset: AT2040USB records (peaks 0.001-0.019, no zeros). So the zeros were the stale TCC grant after ad-hoc rebuilds.
+- Transcript 2026-12-29-1804-test.md: Me (uk), near word for word ("завчора", "в Твічі" for "двічі" are the only errors). 1803-test.md: short "проверка раз два" detected as ru (fine for a Russian phrase).
+- Open: the 1804 transcript ends after "на телефоні"; the rest of the text and an English line are missing. Either the recording was stopped early, or the last seconds are lost at Stop. Asked Dmytro.
+- Others silent in both: expected, nothing was playing.
+- New test transcripts to delete with Dmytro's ok: 1801-recovered, 1803-test, 1804-test (plus 1706, 1749, 1752).
+
+## Status (2026-12-29 18:00, handover)
+- Code: branch tools/meeting-recorder, worktree ~/hub/.claude/worktrees/tools-meeting-recorder, last commit "mic menu, fresh engine per start…". Build+install: tools/meeting-recorder/build.sh (kills and reinstalls ~/Applications/Meeting Recorder.app). SwiftPM needs --disable-sandbox (in build.sh).
+- Works and checked: transcription of test tracks in /tmp/mr-test (me.wav, others.wav, me5.wav, others5.wav; CLI: .build/release/MeetingRecorder --transcribe --me … --others … --folder test --hub /tmp/mr-test/hub): en/uk/ru right per part, 5 min of speech in 63 s, Metal, 0 sockets (lsof). WAV header repair after crash (--repair-wav). Live system audio capture (Others) works.
+- Review (Opus subagent) done; fixed: crash recovery (job.json with stillRecording at Start, recovered at launch), headset tap buffers, short replies kept, echo filter needs 4+ words, sessions in ~/Library/Application Support/meeting-recorder/sessions, App Nap, double clicks. Not done: output device change mid-meeting (rebuild tap), sample rate listeners, stable signing.
+- Open problem: live mic ("Me") recorded exact zeros. Found: echo cancelling (voice processing) gave 5 silent channels; plain mic also zeros -> likely stale TCC grant after each ad-hoc rebuild (status says allowed, no prompt). Dmytro uses an external mic AT2040USB (not the default input); a Microphone menu was added. Chosen mic records without echo cancelling.
+- Waiting on Dmytro: ran (or will run) `tccutil reset Microphone local.hub.meeting-recorder; tccutil reset AudioCapture local.hub.meeting-recorder; killall MeetingRecorder; open ~/Applications/"Meeting Recorder.app"`, pick Microphone > AT2040USB, Start > Yes > Allow both prompts > speak Ukrainian > Stop and save > Save. Then read ~/Library/Application Support/meeting-recorder/debug.log (formats, per-channel peaks) and the newest file in ~/Work/hub/knowledge/raw/meetings/daily/.
+- Every rebuild needs that tccutil reset again. Consider a stable self-signed signing identity before handing over.
+- Still to do after the mic works: test echo with speakers, delete test transcripts in knowledge/raw/meetings/daily (2026-12-29-1706, -1749, -1752 and new test ones) with Dmytro's ok, Wi-Fi-off check, README how-to, Result section, merge note for the dev coordinator, report_to_parent.
+- Self-test mode (--selftest N) stalled once (timer never fired); not needed, could be removed.
