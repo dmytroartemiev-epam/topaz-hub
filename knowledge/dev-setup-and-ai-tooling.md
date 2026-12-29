@@ -106,6 +106,7 @@ Sorted from the KT files on 2026-12-29.
 - VS Code shows the threads' worktrees under Source Control > Repositories when the main repo is open, with git.repositoryScanMaxDepth 4 and git.detectWorktrees on [checked 2026-12-29].
 - The Chrome browser tools need Chrome open with remote debugging allowed (chrome://inspect/#remote-debugging) [checked 2026-12-29].
 - Shopify Dev MCP (`npx -y @shopify/dev-mcp@latest`, npm 1.19.8): docs and API schema search, GraphQL/Liquid/theme validation, no store access. Published builds send tool inputs and results to shopify.dev; opt out with an empty ~/.config/shopify-ai-toolkit/opt-out (made 2026-12-29) or OPT_OUT_INSTRUMENTATION=true. Shopify also offers an "AI Toolkit" plugin [npm readme, 2026-12-29].
+- Installed 2026-12-29 at user scope as `shopify-dev-mcp`, with OPT_OUT_INSTRUMENTATION=true. Tools: learn_shopify_api, search_docs_chunks, validate, validate_theme, feedback. Don't use feedback: it sends text to Shopify. New chats only [checked 2026-12-29].
 
 ## Where sources disagree
 - MCP endpoint: the plan says add `http://localhost:8931/mcp` in each repo [Plan 3]; the handbook says Horizon uses `/sse` [H8].
