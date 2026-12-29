@@ -17,13 +17,13 @@
 - → Echo + offline checks ~30 min — speakers test, Wi-Fi off
 - · Wrap-up — how-to, delete test files (your OK), merge note, QA
 
-**Board · Visual progress** — boards page shows tasks as cards. Thread Medium.
-- → Building ~1 h — cards, progress bar, step timeline
 ## Waiting for me
+- [ ] Board cards: OK to merge board/visual-progress into hub and restart the board server
 - [ ] 4631947989: run the Lighthouse command (~20 min, 24 Chrome windows), then tell D
-- [x] Meeting recorder: OK to delete the test transcripts in raw/meetings/daily
 ## Next
 - Items 7–9 of Alex's scan, after item 10
 ## Done
+- 2026-12-29: recorder test transcripts: OK to delete (ticked)
+- 2026-12-29: boards page cards built (branch board/visual-progress), waits for merge
 - 2026-12-29: demo store and Shopify login domains allowed, shopify.dev for docs
 - 2026-12-29: Shopify Dev MCP added (user scope, telemetry off)
