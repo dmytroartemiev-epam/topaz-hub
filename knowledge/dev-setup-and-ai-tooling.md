@@ -98,7 +98,7 @@ Sorted from the KT files on 2026-12-29.
 - Headless mode: Dmytro suggested it; Mykhailo thinks it is blocked for us (untested) [S3 1:31:09] [S3 1:31:23].
 
 ## In our hub set-up (checked 2026-12-29)
-- The app's network proxy blocks hosts not on the allowlist (~/.claude/apple/dangerous_allowed_domains.csv). Allowed so far: appstaging-demo.myshopify.com, accounts.shopify.com. shopify.dev and github.com stay blocked. Allowing a domain is Dmytro's call [checked 2026-12-29].
+- The app's network proxy blocks hosts not on the allowlist (~/.claude/apple/dangerous_allowed_domains.csv). Allowed so far: appstaging-demo.myshopify.com, accounts.shopify.com, shopify.dev (docs; search in general words). github.com stays blocked. Allowing a domain is Dmytro's call [checked 2026-12-29].
 - Shopify CLI inside the app needs `SHOPIFY_HTTPS_PROXY=http://localhost:5984` (it ignores HTTPS_PROXY). The sandbox can't bind local ports, so `shopify theme dev` doesn't run in the app; `shopify theme push --development` does and gives a preview link [checked 2026-12-29].
 - `shopify theme check` runs offline. On topa-app-horizon main (9f32cf0): 690 offenses in 156 of 749 files, 315 errors and 375 warnings [checked 2026-12-29].
 - Playwright MCP runs as a login item on port 8931, headless (see sop/workflow.md, Browser). Horizon's render-backed gates need it: Gate L (web vitals via Playwright + CDP, `.claude/scripts/lib/cwv-*`) and Gate V call `browser_run_code_unsafe`. The Chrome DevTools tools we have are different and don't replace it [checked in topa-app-horizon CLAUDE.md and .claude/, 2026-12-29].
