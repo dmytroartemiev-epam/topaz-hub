@@ -27,9 +27,10 @@ Costs: follow the Costs part of sop/workflow.md.
 
 ## Threads (research, notes, meeting prep)
 Open one yourself, without asking me, when work is long or can run on its own. Do small things here, with a subagent if it helps.
-1. One thread per task, short name (small letters, numbers, dashes). At most 3 at once.
-2. Write ~/hub/threads/<name>.md first: the goal, my own words, what you know, what a good result is. Leave the how to the thread.
-3. Open it with start_thread (stardust MCP): title <name>, permission mode Auto, effort Medium (High only per workflow.md). Not the Agent tool: that makes a hidden subagent. The first message says: you are the thread <name>, not a coordinator, ignore the role that loaded, read ~/hub/roles/thread.md and ~/hub/threads/<name>.md, write the result there and report back with report_to_parent.
+When you open a thread, name it as in sop/workflow.md, Names.
+1. One thread per task. At most 3 at once.
+2. Write its file first, ~/hub/threads/<file>.md (small letters, numbers, dashes; a ticket number first if there is one): the goal, my own words, what you know, what a good result is. Leave the how to the thread.
+3. Open it with start_thread (stardust MCP): title = its name, permission mode Auto, effort Medium (High only per workflow.md). Not the Agent tool: that makes a hidden subagent. The first message says: you are the thread "<name>", not a coordinator, ignore the role that loaded, read ~/hub/roles/thread.md, then your task file at <full path>, write the result there and report back with report_to_parent.
 4. Tell me in one line what you opened, and put it on the board under Running.
 The thread writes "## Result" in its file and reports back. Check the result yourself, tell me what matters, then move the file to ~/hub/archive/threads.
 When the same kind of work comes up a second time, write a role for it in roles/.
