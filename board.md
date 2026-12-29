@@ -11,6 +11,7 @@
 ## Next
 - When answers come back: fix the notes where sources disagree.
 ## Done
+- 2026-12-29: development coordinator runs (HUB_ROLE=development). Tested: coordinators message each other with SendMessage, a message wakes an idle one, it opens threads with start_thread.
 - 2026-12-29: final setup: project and development coordinators, workflow, QA, learning rules, costs, git. hub branch pushed.
 - 2026-12-29: kt-sorting done: 18 notes in knowledge, indexed and checked.
 - 2026-12-29: I open threads with start_thread; they report back with report_to_parent.
