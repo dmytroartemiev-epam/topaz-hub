@@ -80,6 +80,7 @@ Sorted from the KT files on 2026-12-29.
 - One standalone server, started by you in a separate terminal and kept running: `npx @playwright/mcp@latest --port 8931`. One server serves all repos [H8] [Plan 3] [S2 15:48].
 - In each repo, once: `claude mcp add --transport http playwright http://localhost:8931/mcp` (local scope, in `~/.claude.json`). The handbook says Horizon uses the `/sse` endpoint [H8] [Plan 3] [S2 16:21].
 - It drops rarely (about once every few weeks): restart the server and reconnect in Claude's `/mcp` [Plan 3] [S2 17:19].
+- Here the server runs as a macOS login item (com.hub.playwright-mcp, KeepAlive), not by hand; reconnect in `/mcp` after it restarts [set up 2026-12-29].
 - The project also lists `shopify-dev-mcp` (stdio, via npx) [H8].
 - Dmytro first had trouble letting Claude open the browser itself; the separate-terminal server is the workaround [S2 15:12] [S2 15:29].
 
