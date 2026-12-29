@@ -17,3 +17,11 @@ Rules for this run:
 - Shopify docs: shopify.dev or the Shopify Dev MCP, in general words.
 
 Good result: the report in this file as thread-qa.md asks: first line ready / not ready / ready except, then problems, then Not tested and why, and how each pass was seen. Size: M.
+
+## Status (QA thread, 2026-12-29 ~19:00)
+Checks (size M), expected results from the task: fewer stylesheet links and less blocking CSS; nothing a shopper sees or uses changes.
+- ✓ Preview holds the commits: the 11 changed theme files pulled from theme 191288377529 are byte-identical to 4a51cd8 + 8b19657 (shopify theme pull, cmp).
+- ✓ Code read, PR A: the strip matches the cards' exact tag string (`asset_url | stylesheet_tag` in all four snippets). Every collection-topa-card caller (main-collection ×3, search-results) has its up-front sheets under the same condition. Editorial card links only energy-rating, as printed. On every page with the cart drawer, header-actions already loads all four sheets deferred, so no sheet reaches a page that never had it (except the cart page, where only the sheets the lines link are printed). Morph: the printed links are plain (no media=print), so a section morph can't switch them off.
+- Finding (code read, to confirm in browser): PR A's header-actions change wraps only the EMPTY drawer state (`force_empty: true`), so it's a no-op. The filled drawer (cart-drawer-lines, drawer carousels via cart-drawer-carousel-slide → card-product-slider) is untouched and keeps one link per card. No harm; the PR text's "cart (page and drawer)" overstates it. Fix: later (reword PR text now).
+- ✓ Code read, PR B: only one template contains 'stores-locator' (page.stores-locator-map), so the drawer sheet is blocking exactly there.
+- Blocked: the shared Playwright browser says "already in use" (another chat holds it); my own headless Chrome can't start (sandbox blocks its socket); curl now gets Shopify's bot check (429 "Verifying your connection"). Browser checks not started: collection (390/1440, filter, page 2), add to cart + drawer on a page with and without cards, cart page (line prices = drawer, remove, qty, back), PDP NMP + AppleCare modals, store popover/drawer right after load on slow network, store locator off copy, WebKit.
