@@ -5,7 +5,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const SAVE_AFTER = 8;          // answers without a saved note
-const LONG_CHAT = 150_000;     // tokens in the chat; reminds again every 75,000
+const LONG_CHAT = 400_000;     // tokens in the chat (the limit for every chat, sop/workflow.md Costs); reminds again every 50,000
 const TIDY_DAYS = 7;
 
 const hub = join(homedir(), "hub");
@@ -62,10 +62,10 @@ for (const line of read(input.transcript_path ?? "").trimEnd().split("\n").rever
 
 const saved = newest > (state.saved ?? 0);
 const answers = saved ? 0 : (state.answers ?? 0) + 1;
-const level = size < LONG_CHAT ? 0 : 1 + Math.floor((size - LONG_CHAT) / 75_000);
+const level = size < LONG_CHAT ? 0 : 1 + Math.floor((size - LONG_CHAT) / 50_000);
 let say = "";
 if (level > (state.warned ?? 0))
-  say = `This chat now holds about ${Math.round(size / 1000)}k tokens, and every answer pays for all of it. Save what isn't in ~/hub yet. Then tell me in one line that it's saved and I can type /clear, or that we should finish this topic first.`;
+  say = `This chat now holds about ${Math.round(size / 1000)}k tokens, and every answer pays for all of it. That's the 400k limit. Save what isn't in ~/hub yet. Then tell me in one line that it's saved and I can type /clear, or that we should finish this topic first.`;
 else if (answers >= SAVE_AFTER)
   say = `Nothing was saved in the last ${SAVE_AFTER} answers. If we learned or decided something, save it in ~/hub now. If not, just say: nothing to save.`;
 

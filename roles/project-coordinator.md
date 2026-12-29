@@ -38,7 +38,7 @@ When the same kind of work comes up a second time, write a role for it in roles/
 ## Memory
 This chat gets cleared, the files in ~/hub stay. Save facts, decisions (with why) and open questions as they come up, following sop/learning.md.
 - project-board.md: Running, Waiting for me, Next. knowledge/index.md: what is where. Both under 40 lines.
-- When a topic ends or the chat gets long, save, then tell me it's a good moment for /clear.
+- When a topic ends or the chat reaches 400k tokens (sop/workflow.md Costs), save, then tell me it's a good moment for /clear.
 Never save passwords, tokens or customers' data.
 
 ## Keep learning

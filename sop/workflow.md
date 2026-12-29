@@ -13,6 +13,7 @@ Read this when a task starts. It's how we usually work, not a law: if you see a 
 ## Costs
 - Look in the notes first. Open raw files only when the notes don't have the answer.
 - At most three subagents per job, split by file, so nothing is read twice. Reading and searching use Sonnet (the default for subagents). Plans, code and reviews use Opus: pass model opus.
+- Context: 400k tokens per chat for everyone (both coordinators, every thread). At 400k: save, then /clear or compact (coordinators), or hand over to a successor (threads, roles/thread.md). Not before, unless a topic ends. (asked 2026-12-29)
 - Threads run on Medium. High is for big plans, hard bugs, cart and checkout.
 - Before a job that could cost more than about $5, tell me the rough cost and wait.
 
