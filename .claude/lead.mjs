@@ -16,6 +16,7 @@ const read = (f) => { try { return readFileSync(f, "utf8"); } catch { return "";
 const json = (t) => { try { return JSON.parse(t); } catch { return {}; } };
 const state = json(read(stateFile));
 const keep = (s) => writeFileSync(stateFile, JSON.stringify({ ...state, ...s }));
+try { (await import("./board-page.mjs")).renderBoards(); } catch {} // boards page for the Browser panel; a broken page never stops this hook
 
 if (process.argv[2] === "load") {
   const part = (f, max) => {
