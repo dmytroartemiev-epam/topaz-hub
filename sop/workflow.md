@@ -8,7 +8,7 @@ Read this when a task starts. It's how we usually work, not a law: if you see a 
 4. We build for about 100 brands in different countries. Differences go into settings, metafields or metaobjects, not into code for one brand.
 5. QA (roles/thread-qa.md) tests what the change can reach, on a typical brand and the one that differs most. Languages, tax and checkout only if the change touches them. Problems go back to the code thread.
 6. Then the development coordinator shows me what changed, screenshots, the preview link of the dev theme, what wasn't tested and the pull request text. I review and merge.
-7. Coordinators send each other one message to hand over a task and one with the result. If it needs more back and forth, bring it to me.
+7. Coordinators send each other one message to hand over a task and one with the result. If it needs more back and forth, bring it to me. Chat names in ListAgents (hub-xx) change after a restart: when not sure which one is P or D, first send one line "are you D?" and wait, don't send the task to a guess. (2026-12-29: the 400k rule reached two threads before D)
 
 ## Costs
 - Look in the notes first. Open raw files only when the notes don't have the answer.
