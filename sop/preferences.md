@@ -7,3 +7,4 @@
 - I'm a visual learner: show status, steps and plans visually where the medium allows (the boards page, diagrams, screenshots), not only as text. (asked 2026-12-29)
 - The boards page is dark by default, and every link on it opens in a new tab. (asked 2026-12-29)
 - No dot progress lines in chat answers: tried them, I didn't like them. Visual status lives on the boards page. (2026-12-29)
+- Decisions go to me as cards (the question tool with options and a recommendation), not as a question at the end of a text answer. (asked 2026-12-29)

@@ -21,6 +21,7 @@
 - · Your merge
 
 ## Waiting for me
+- [ ] Ask Mykhailo for "DEFECTS_LEDGER 10 3 1.md" and where it should live (Horizon Gate 4b needs it; he leaves end of Dec)
 - [ ] 4631947989: run the Lighthouse command (~20 min, 24 Chrome windows), then tell D
 ## Next
 - Items 7–9 of Alex's scan, after item 10
