@@ -12,3 +12,4 @@ env
 knowledge/liftforward.md
 .claude/scheduled_tasks.lock
 .claude/board.html
+.playwright-mcp/
