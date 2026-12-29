@@ -2,6 +2,7 @@
 ## Running
 - Nothing.
 ## Waiting for me
+- Archive the finished kt-sorting thread (right-click > Archive); no tool can close it.
 - Pushes: github.com is blocked in the app, so I commit and you push from Terminal (or you allow github.com in the sandbox).
 - Start the development coordinator: a session with HUB_ROLE=development (an app profile with that variable).
 - For the first code task: repos in ~/hub/repos, GitHub access for them, a test store and preview theme, and the three test brands (simple, most customised, other language/currency/tax).
