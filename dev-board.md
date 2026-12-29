@@ -1,5 +1,6 @@
 # Dev board
 ## Running
+Paused 2026-12-29 ~19:00 for the usage limit: every thread writes its Status and stops; continue from the thread files.
 **4631947989 · Faster collection, cart** — Alex's item 10: collection and cart score 74 on phones; ships to ~100 brands. Thread High. Preview: https://appstaging-demo.myshopify.com?preview_theme_id=191288377529
 - ✓ Plan approved — your go, 29 Dec
 - ✓ PR A coded — 4 card stylesheets once per page; links home 105→59, collection 87→43, cart 59→36
