@@ -1,0 +1,13 @@
+repos/
+knowledge/raw/
+worktrees/
+.claude/worktrees/
+.claude/*-state.json
+.claude/settings.local.json
+.env*
+env
+*.key
+*.pem
+.DS_Store
+knowledge/liftforward.md
+.claude/scheduled_tasks.lock

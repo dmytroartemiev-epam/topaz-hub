@@ -1,0 +1,14 @@
+{
+  "commands": [
+    { "name": "Lead", "restart": "ignore", "workspace": { "name": "Lead", "color": "#2E86DE",
+      "layout": { "direction": "horizontal", "split": 0.65, "children": [
+        { "pane": { "surfaces": [{ "type": "terminal", "name": "lead", "cwd": "~/hub", "command": "claude --name lead", "focus": true }] } },
+        { "pane": { "surfaces": [{ "type": "terminal", "name": "shell", "cwd": "~/hub" }] } }
+      ] } } },
+    { "name": "Store", "restart": "ignore", "workspace": { "name": "Store", "color": "#27AE60",
+      "layout": { "direction": "horizontal", "split": 0.4, "children": [
+        { "pane": { "surfaces": [{ "type": "terminal", "name": "theme dev", "cwd": "~/hub/repos/theme", "command": "shopify theme dev --store MY-TEST-STORE", "focus": true }] } },
+        { "pane": { "surfaces": [{ "type": "browser", "name": "preview", "url": "http://127.0.0.1:9292" }] } }
+      ] } } }
+  ]
+}

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Opens a thread: a new cmux tab with its own Claude.   thread <short-name> [repo]
+name=$1; repo=$2; hub=$HOME/hub
+case "$name" in ''|*[!a-z0-9-]*|-*) echo "Use: thread <short-name> [repo]. The name has small letters, numbers and dashes only."; exit 1 ;; esac
+[ -f "$hub/threads/$name.md" ] || { echo "Write the goal in ~/hub/threads/$name.md first."; exit 1; }
+
+dir=$hub/threads; copy=
+if [ -n "$repo" ]; then
+  case "$repo" in *[!A-Za-z0-9._-]*|.*) echo "The repo is a folder name in ~/hub/repos."; exit 1 ;; esac
+  dir=$hub/repos/$repo; copy="--worktree $name"
+  [ -e "$dir/.git" ] || { echo "There's no repo in ~/hub/repos/$repo."; exit 1; }
+  # keeps the threads' copies out of git status, on this computer only
+  skip=$(cd "$dir" && git rev-parse --path-format=absolute --git-path info/exclude) || exit 1
+  mkdir -p "$(dirname "$skip")"
+  grep -qxF '.claude/worktrees/' "$skip" 2>/dev/null || printf '\n.claude/worktrees/\n' >> "$skip"
+fi
+
+run="cmux rename-workspace '$name'; claude 'Read ~/hub/threads/$name.md and start.' --name $name $copy --add-dir ~/hub --append-system-prompt-file ~/hub/roles/thread.md --settings ~/hub/.claude/thread.json"
+if cmux new-workspace --cwd "$dir" --command "$run"; then
+  echo "Opened the thread $name."
+else
+  echo "cmux didn't open a tab. In a new tab (Cmd+N), run:"; echo "cd '$dir' && $run"; exit 1
+fi
