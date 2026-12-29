@@ -31,3 +31,16 @@
 - A short "how to use" in the development note, and the coordinator knows where new transcripts land.
 
 ## Plan, status, result (development coordinator)
+
+### Plan (2026-12-29, waiting for Dmytro's go)
+Engine: Whisper large-v3-turbo through whisper.cpp (Homebrew, runs on the Mac's GPU), after Stop, not live. It detects the language per chunk and knows Ukrainian well. Apple's new on-device speech (macOS 26) needs the language chosen up front and has no detection; its Ukrainian support is a guess, so not chosen.
+- Languages: the audio is cut at pauses into chunks of about 30 s to 2 min. Each chunk gets its language detected, limited to a list in settings (default en, uk, ru) so a short chunk isn't misread as Polish, then transcribed in that language. No translation.
+- Capture: mic through AVAudioEngine with Apple's echo cancelling on, so others' voices from speakers don't come back as "Me". The Mac's sound through a Core Audio system tap (macOS 14.4+), which needs only the "System audio recording" permission, not screen recording. Two tracks, "Me" and "Others", merged by time.
+- App: Swift package, SwiftUI menu bar extra, no Dock icon, starts at login. Built with the command line tools (no Xcode here) into an .app with a build script, signed ad hoc. Menu and file exactly as in the defaults above.
+- Where: code in ~/hub/tools/meeting-recorder (committed to hub, branch tools/meeting-recorder, worktree ~/hub/.claude/worktrees/tools-meeting-recorder). Transcripts in knowledge/raw/meetings/ (gitignored already). Temporary audio in ~/Library/Caches, deleted after saving unless the setting keeps it.
+- Network: the app has no network code; whisper.cpp runs offline. Checked with nettop during a test transcription and with Wi-Fi off.
+- Dmytro does once in Terminal: brew install whisper-cpp, download the model (about 1.6 GB, Hugging Face is likely blocked in the app), grant mic and system audio permissions on first Start.
+- Tests: the thread plays spoken audio made with say (English, Ukrainian voice Lesya, Russian voice Milena, mixed) through the speakers, plus a mic line; checks the languages, both speakers and the header. One real 30-min call by Dmytro for timing.
+- Thread: "Tools · Meeting transcript recorder", Medium. Rough cost $5–10 (guess). QA thread after.
+
+Open: the policy question (EPAM, client) stays on the board. Build now; use it on internal calls until it's answered.
