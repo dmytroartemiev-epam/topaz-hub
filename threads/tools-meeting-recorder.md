@@ -25,6 +25,12 @@ Good result:
 - Others silent in both: expected, nothing was playing.
 - Test transcripts (1706, 1749, 1752, 1801, 1803, 1804) deleted with Dmytro's ok, 2026-12-29.
 
+## Echo + network test (18:08, speakers, Wi-Fi on: Dmytro couldn't turn it off, another session was working)
+- say -v Samantha played English through the speakers while recording. Transcript daily/2026-12-29-1808-test.md: all of it as Others (en), right.
+- Two short echoes leaked as Me ("One blocker.", "Thank you."): the filter kept every Me line under 4 words. Fixed (commit ea649fa): a short Me line is dropped only when the same phrase is inside an Others line within 1 s. Checked on these lines plus real replies ("Yes, exactly.", a later "Thank you." are kept). Rebuilt and installed.
+- Network: lsof on the app every 2-4 s through recording and transcription: 0 sockets (and whisper-cli checked while it ran). A Wi-Fi-off run is still to do when nothing else needs the network.
+- 1808-test.md (test) still in daily/: a hook blocks deleting in knowledge/raw, so Dmytro deletes it himself.
+
 ## Status (2026-12-29 18:00, handover)
 - Code: branch tools/meeting-recorder, worktree ~/hub/.claude/worktrees/tools-meeting-recorder, last commit "mic menu, fresh engine per start…". Build+install: tools/meeting-recorder/build.sh (kills and reinstalls ~/Applications/Meeting Recorder.app). SwiftPM needs --disable-sandbox (in build.sh).
 - Works and checked: transcription of test tracks in /tmp/mr-test (me.wav, others.wav, me5.wav, others5.wav; CLI: .build/release/MeetingRecorder --transcribe --me … --others … --folder test --hub /tmp/mr-test/hub): en/uk/ru right per part, 5 min of speech in 63 s, Metal, 0 sockets (lsof). WAV header repair after crash (--repair-wav). Live system audio capture (Others) works.
