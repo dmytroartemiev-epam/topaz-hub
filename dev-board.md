@@ -5,8 +5,8 @@
 - ✓ PR A coded — 4 card stylesheets once per page; links home 105→59, collection 87→43, cart 59→36
 - ✓ PR B coded — store locator drawer CSS off the first paint, 12 KB
 - ✓ Baseline measured — Gate L on main, 4 pages × 3 widths
-- → Measuring fixes ~1 h — Gate L on PR A + B; every element's style compared with main (cascade risk)
-- · Your Lighthouse run ~15 min — Terminal, visible Chrome, script coming
+- ✓ Fixes measured — Gate L on PR A + B; 16 screenshots, no visible change
+- → Your Lighthouse run ~20 min — command in chat, visible Chrome
 - · QA ~1–2 h — I check the PRs, then a fresh QA thread on 2 brands
 - · Your review — before/after, screenshots, PR texts; you merge
 - Risk: Volodymyr's branch — touches 2 of the same files; whoever merges second rebases
@@ -20,6 +20,7 @@
 **Board · Visual progress** — boards page shows tasks as cards. Thread Medium.
 - → Building ~1 h — cards, progress bar, step timeline
 ## Waiting for me
+- [ ] 4631947989: run the Lighthouse command (~20 min, 24 Chrome windows), then tell D
 - [x] Meeting recorder: OK to delete the test transcripts in raw/meetings/daily
 ## Next
 - Items 7–9 of Alex's scan, after item 10
