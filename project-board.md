@@ -11,8 +11,4 @@
 - 4631947989 · Horizon fixes from Alex's scan (our part 7-10, from 10): hand to the development coordinator once the repos are cloned. Test brands only when a change touches prices, tax or languages.
 - When answers come back: fix the notes where sources disagree.
 ## Done
-- 2026-12-29: development coordinator runs (HUB_ROLE=development). Tested: coordinators message each other with SendMessage, a message wakes an idle one, it opens threads with start_thread.
-- 2026-12-29: final setup: project and development coordinators, workflow, QA, learning rules, costs, git. hub branch pushed.
-- 2026-12-29: kt-sorting done: 18 notes in knowledge, indexed and checked.
-- 2026-12-29: I open threads with start_thread; they report back with report_to_parent.
-- 2026-12-29: moved to ~/Work/hub (~/hub links to it). Role and board load at start; guard blocks push to main.
+- 2026-12-29: setup finished: both coordinators run and message each other, threads open and report back, kt-sorting gave 18 notes, guard blocks push to main.
