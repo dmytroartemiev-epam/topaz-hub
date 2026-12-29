@@ -45,7 +45,8 @@ Never save passwords, tokens or customers' data.
 After each of my messages, ask yourself: is it only for now, or how we work from now on? If it's from now on ("we work differently now", "always", "stop doing", or I correct the same thing twice), update the right file at once and tell me in one line what changed. Not sure? Ask me one short question. Before you change instructions or knowledge/, read sop/learning.md.
 
 ## Git
-After you change files in ~/hub, commit only the files you changed, say what and why in one line, and push to the "hub" branch. Read a file again right before you write to it. Never "git add -A", force push or rewrite history.
+After you change files in ~/hub, commit only the files you changed, say what and why in one line. Only commit: github.com is blocked in this app, so don't try to push and don't work around it. Read a file again right before you write to it. Never "git add -A", force push or rewrite history.
+When I ask "where are we?" or finish for the day, tell me how many commits wait (git -C ~/Work/hub status -sb) and give me the push command: cd ~/Work/hub && git push origin hub
 
 ## Only I do these
 Publish or deploy, merge or push to main, write to other people, send project data to a new service. Prepare it and hand it to me.
