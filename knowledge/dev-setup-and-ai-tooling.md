@@ -98,9 +98,11 @@ Sorted from the KT files on 2026-12-29.
 - Headless mode: Dmytro suggested it; Mykhailo thinks it is blocked for us (untested) [S3 1:31:09] [S3 1:31:23].
 
 ## In our hub set-up (checked 2026-12-29)
-- The app's network proxy blocks shopify.dev and appstaging-demo.myshopify.com; Shopify CLI works from Terminal. Allowing a domain is Dmytro's call (Dashboard > Domains) [checked 2026-12-29].
+- The app's network proxy blocks hosts not on the allowlist (~/.claude/apple/dangerous_allowed_domains.csv). Allowed so far: appstaging-demo.myshopify.com, accounts.shopify.com. shopify.dev and github.com stay blocked. Allowing a domain is Dmytro's call [checked 2026-12-29].
+- Shopify CLI inside the app needs `SHOPIFY_HTTPS_PROXY=http://localhost:5984` (it ignores HTTPS_PROXY). The sandbox can't bind local ports, so `shopify theme dev` doesn't run in the app; `shopify theme push --development` does and gives a preview link [checked 2026-12-29].
 - `shopify theme check` runs offline. On topa-app-horizon main (9f32cf0): 690 offenses in 156 of 749 files, 315 errors and 375 warnings [checked 2026-12-29].
-- Playwright MCP is not set up in hub yet (no server on port 8931, none in the Claude config). Horizon's render-backed gates need it: Gate L (web vitals via Playwright + CDP, `.claude/scripts/lib/cwv-*`) and Gate V call `browser_run_code_unsafe`. The Chrome DevTools tools we have are different and don't replace it [checked in topa-app-horizon CLAUDE.md and .claude/, 2026-12-29].
+- Playwright MCP runs as a login item on port 8931, headless (see sop/workflow.md, Browser). Horizon's render-backed gates need it: Gate L (web vitals via Playwright + CDP, `.claude/scripts/lib/cwv-*`) and Gate V call `browser_run_code_unsafe`. The Chrome DevTools tools we have are different and don't replace it [checked in topa-app-horizon CLAUDE.md and .claude/, 2026-12-29].
+- VS Code shows the threads' worktrees under Source Control > Repositories when the main repo is open, with git.repositoryScanMaxDepth 4 and git.detectWorktrees on [checked 2026-12-29].
 - The Chrome browser tools need Chrome open with remote debugging allowed (chrome://inspect/#remote-debugging) [checked 2026-12-29].
 - Shopify Dev MCP (`npx -y @shopify/dev-mcp@latest`, npm 1.19.8): docs and API schema search, GraphQL/Liquid/theme validation, no store access. Published builds send tool inputs and results to shopify.dev; opt out with an empty ~/.config/shopify-ai-toolkit/opt-out. Shopify also offers an "AI Toolkit" plugin [npm readme, 2026-12-29].
 
@@ -111,6 +113,5 @@ Sorted from the KT files on 2026-12-29.
 ## Open questions
 - Which shared CLAUDE.md for the checkout app (Mykhailo's vs Volodymyr's)? Ask Volodymyr.
 - Will the topa-app and Horizon orchestrators be merged, and by whom? (Hy, Volodymyr)
-- Does headless Playwright work under our Claude set-up?
 - Exact Fly deploy command and config file names: only in Mykhailo's shared configs / H28.
 - Dmytro's project quota token: requested from Hy?
