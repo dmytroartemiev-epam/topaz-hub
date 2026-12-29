@@ -11,7 +11,7 @@ What we know:
 
 Good result:
 - Each running task as a card: title, why, a progress bar (done steps / all steps), the steps as a vertical timeline (done green with a check, now highlighted, next grey), estimates as small pills, risks marked, the preview link as a button.
-- Works for both boards, light and dark, no layout jump when the page refreshes; anything not in the new format renders as before.
+- Works for both boards, dark by default (Dmytro, 2026-12-29), no layout jump when the page refreshes; anything not in the new format renders as before.
 - Screenshot of the page before and after in the result (Playwright is shared: close the browser when done).
 - No new dependencies. Commit only your files on your branch; D merges into hub.
 

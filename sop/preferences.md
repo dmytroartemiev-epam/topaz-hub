@@ -6,3 +6,4 @@
 - Running items on the boards: a bold title (why and preview link after a dash), then one step per line: ✓ done, → now, · next, a short label of a few words with a rough estimate, details after " — ". Readable at a glance; the boards page hides the details until I click. (asked 2026-12-29: long text is a long read for me)
 - I'm a visual learner: show status, steps and plans visually where the medium allows (the boards page, diagrams, screenshots), not only as text. (asked 2026-12-29)
 - Trial: in status answers, one dot line per task, like "Item 10 ●●●●◉○○○ measuring fixes" (● done, ◉ now, ○ next). Keep it if I find it useful. (asked 2026-12-29)
+- The boards page is dark by default. (asked 2026-12-29)
