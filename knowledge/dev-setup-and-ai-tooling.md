@@ -99,6 +99,7 @@ Sorted from the KT files on 2026-12-29.
 ## In our hub set-up (checked 2026-12-29)
 - The app's network proxy blocks shopify.dev and appstaging-demo.myshopify.com; Shopify CLI works from Terminal. Allowing a domain is Dmytro's call (Dashboard > Domains) [checked 2026-12-29].
 - `shopify theme check` runs offline. On topa-app-horizon main (9f32cf0): 690 offenses in 156 of 749 files, 315 errors and 375 warnings [checked 2026-12-29].
+- Playwright MCP is not set up in hub yet (no server on port 8931, none in the Claude config). Horizon's render-backed gates need it: Gate L (web vitals via Playwright + CDP, `.claude/scripts/lib/cwv-*`) and Gate V call `browser_run_code_unsafe`. The Chrome DevTools tools we have are different and don't replace it [checked in topa-app-horizon CLAUDE.md and .claude/, 2026-12-29].
 - The Chrome browser tools need Chrome open with remote debugging allowed (chrome://inspect/#remote-debugging) [checked 2026-12-29].
 - Shopify Dev MCP (`npx -y @shopify/dev-mcp@latest`, npm 1.19.8): docs and API schema search, GraphQL/Liquid/theme validation, no store access. Published builds send tool inputs and results to shopify.dev; opt out with an empty ~/.config/shopify-ai-toolkit/opt-out. Shopify also offers an "AI Toolkit" plugin [npm readme, 2026-12-29].
 

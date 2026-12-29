@@ -2,8 +2,9 @@
 ## Running
 - Nothing.
 ## Waiting for me
-- [ ] Close the finished "Test · Count notes" thread (right-click > Close Thread); no tool can close it.
+- [x] Close the finished "Test · Count notes" thread (right-click > Close Thread); no tool can close it.
 - [ ] Let the app reach the demo store: Dashboard > Domains, add appstaging-demo.myshopify.com (proxy blocks it now). Blocks the item 10 baseline.
+- [ ] Playwright the way Mykhailo works: keep `npx @playwright/mcp@latest --port 8931` running in Terminal, then connect it once (I can add it). Horizon's speed and visual gates need it.
 - [ ] Chrome for the browser tools: open Chrome, chrome://inspect/#remote-debugging, tick "Allow remote debugging".
 - [ ] Decide: Shopify Dev MCP (docs + validation; needs shopify.dev allowed; telemetry off with the opt-out file)?
 - [ ] Ask Volodymyr: does he also answer Alex's questions 4-6, and do the test templates / duplicate stylesheet (item 8) have any use left?
