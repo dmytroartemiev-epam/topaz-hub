@@ -9,6 +9,8 @@ import { join } from "node:path";
 export const hub = join(homedir(), "hub");
 export const BOARDS = ["project-board.md", "dev-board.md"];
 export const PORT = 4717;
+// Tab icon: the Claude app icon (favicon.png, made from Claude.app with sips), inlined so the static page has it too.
+const icon = (() => { try { return `<link rel="icon" type="image/png" href="data:image/png;base64,${readFileSync(join(hub, ".claude", "favicon.png")).toString("base64")}">`; } catch { return ""; } })();
 export const stamp = () => BOARDS.map((f) => { try { return statSync(join(hub, f)).mtimeMs; } catch { return 0; } }).join("-");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -70,7 +72,7 @@ setInterval(async () => {
 export function pageHtml(live) {
   const when = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
   return `<!DOCTYPE html><html><head><meta charset="utf-8">${live ? "" : '<meta http-equiv="refresh" content="10">'}
-<title>Boards</title><style>
+${icon}<title>Boards</title><style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --dim: #6e6e73; --line: #d2d2d7; --wait: #b25000; --run: #0a6ed1; }
 @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --dim: #98989d; --line: #3a3a3c; --wait: #ff9f0a; --run: #64a8ff; } }
 body { font: 14px/1.45 -apple-system, system-ui, sans-serif; color: var(--fg); margin: 16px 18px; }

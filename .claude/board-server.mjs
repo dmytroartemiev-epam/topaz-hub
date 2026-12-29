@@ -1,5 +1,5 @@
 // Serves the boards page at http://127.0.0.1:4717 so a tick on the page saves into the .md board.
-// lead.mjs starts it at every chat start; if one already runs, this copy exits at once.
+// lead.mjs starts it at every chat start and after every answer; if one already runs, this copy exits at once.
 // It listens on this Mac only and changes nothing but the box ("- [ ]", "- [x]" done, "- [-]" skipped) on the line that was clicked.
 import { createServer } from "node:http";
 import { readFileSync, writeFileSync } from "node:fs";

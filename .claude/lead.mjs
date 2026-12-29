@@ -17,12 +17,12 @@ const json = (t) => { try { return JSON.parse(t); } catch { return {}; } };
 const state = json(read(stateFile));
 const keep = (s) => writeFileSync(stateFile, JSON.stringify({ ...state, ...s }));
 try { (await import("./board-page.mjs")).renderBoards(); } catch {} // boards page for the Browser panel; a broken page never stops this hook
+try { // the live boards page, started at chat start and after every answer so it comes back if it stopped; a second copy exits by itself
+  const { spawn } = await import("node:child_process");
+  spawn(process.execPath, [join(hub, ".claude", "board-server.mjs")], { detached: true, stdio: "ignore" }).unref();
+} catch {}
 
 if (process.argv[2] === "load") {
-  try { // the live boards page; a second copy exits by itself
-    const { spawn } = await import("node:child_process");
-    spawn(process.execPath, [join(hub, ".claude", "board-server.mjs")], { detached: true, stdio: "ignore" }).unref();
-  } catch {}
   const part = (f, max) => {
     const t = read(join(hub, f));
     return t.length > max ? `${t.slice(0, max)}\n(cut: ${f} is too long, shorten it)` : t;
