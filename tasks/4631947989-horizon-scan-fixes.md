@@ -44,3 +44,10 @@ Steps, one code thread, worktree off main:
 4. custom-style.css: a short proposal for Hy (size, unused share per template from Gate L coverage, how to split it). No code. In Horizon it is linked once, has 397 !important and many Horizon snippets cite its line numbers, so it is load-bearing; Mykhailo: cleaning it is near impossible, rewriting from zero is easier.
 
 Cart: PR A changes only where stylesheets are linked on the cart page and drawer, not cart logic. QA opens the cart drawer, cart page, NMP modal, AppleCare modal and store locator drawer on a typical brand and the one that differs most.
+
+### Status (development coordinator, 2026-12-29 17:35)
+- Thread "4631947989 · Faster collection, cart" (successor tab 928C1370 in the Development coordinator session; details in threads/4631947989-horizon-collection-cart-speed.md, Status).
+- Dev theme 191288377529 on APPStaging Demo, preview https://appstaging-demo.myshopify.com?preview_theme_id=191288377529. Gate L baseline on main done (4 pages × 3 widths). PR A cuts stylesheet links home 105→59, collection 87→43, cart 59→36; PR B takes 12.4 KB off the blocking path.
+- Chrome DevTools MCP can't connect from the thread, and its Lighthouse has no performance score. So real Lighthouse: Dmytro runs a script from the thread in Terminal (asked: main on its own unpublished baseline theme, PR A+B on the dev theme, 3 runs median, pb=0).
+- Collection = the PLP with the most cards, not a base collection. Daily note given to Dmytro 2026-12-29 (open questions: Volodymyr on item 8 templates, Hy on custom-style.css scope, Alex on the collection URL measured).
+- Next for me: PR checks against the task, then a QA thread, then the summary with the preview link and PR texts.
