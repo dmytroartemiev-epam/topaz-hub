@@ -23,7 +23,7 @@ Good result:
 - Transcript 2026-12-29-1804-test.md: Me (uk), near word for word ("завчора", "в Твічі" for "двічі" are the only errors). 1803-test.md: short "проверка раз два" detected as ru (fine for a Russian phrase).
 - The 1804 transcript ends after "на телефоні" because Dmytro stopped reading there (no English line was spoken): nothing lost at Stop. Live mic test passed.
 - Others silent in both: expected, nothing was playing.
-- New test transcripts to delete with Dmytro's ok: 1801-recovered, 1803-test, 1804-test (plus 1706, 1749, 1752).
+- Test transcripts (1706, 1749, 1752, 1801, 1803, 1804) deleted with Dmytro's ok, 2026-12-29.
 
 ## Status (2026-12-29 18:00, handover)
 - Code: branch tools/meeting-recorder, worktree ~/hub/.claude/worktrees/tools-meeting-recorder, last commit "mic menu, fresh engine per start…". Build+install: tools/meeting-recorder/build.sh (kills and reinstalls ~/Applications/Meeting Recorder.app). SwiftPM needs --disable-sandbox (in build.sh).
